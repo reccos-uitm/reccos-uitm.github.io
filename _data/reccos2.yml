@@ -49,6 +49,7 @@ programme:
     item: { en: "Closing ceremony", ms: "Majlis Perasmian Penutup" }
     detail: { en: "Closing address by the Deputy Rector (Academic Affairs) · ReCCoS 2.0 montage · Prize presentation · Photographs", ms: "Ucapan penutup Timbalan Rektor HEA · Tayangan montaj ReCCoS 2.0 · Majlis penyampaian hadiah · Sesi fotografi" }
 
+# Source: JAWATANKUASA.docx (ReCCoS 2.0), 29 November 2026. The head of each unit is listed first.
 committee:
   - role: { en: "Patron", ms: "Penaung" }
     names: ["Prof. Madya Dr. Ahmad Nizan Mat Noor"]
@@ -57,26 +58,31 @@ committee:
     names: ["Dr. Nur Fatihah Fauzi", "Rafiza Ruslan"]
   - role: { en: "Programme Director", ms: "Pengarah Program" }
     names: ["Ros Syamsul Hamid"]
-  - role: { en: "Deputy Director", ms: "Timbalan Pengarah" }
-    names: ["Dr. Shakirah"]
+  - role: { en: "Deputy Director", ms: "Timbalan Pengarah Program" }
+    names: ["Ts. Dr. Siti Zulaiha Ahmad"]
   - role: { en: "Secretary", ms: "Setiausaha" }
     names: ["Dr. Nurtihah Mohamed Noor"]
   - role: { en: "Treasurer", ms: "Bendahari" }
     names: ["Mohd Nizam Osman"]
   - role: { en: "Exhibition", ms: "Pameran" }
-    names: ["Dr. Khairul Anwar Sedek", "Dr. Shakirah", "Ros Syamsul Hamid", "Mohd Nizam Osman", "Rafiza Ruslan"]
-  - role: { en: "Registration and Judging", ms: "Pendaftaran dan Juri Penilaian" }
+    names: ["Dr. Khairul Anwar Sedek", "Ts. Dr. Siti Zulaiha Ahmad", "Ros Syamsul Hamid", "Mohd Nizam Osman", "Rafiza Ruslan"]
+  - role: { en: "Registration and Judging", ms: "Pendaftaran dan Juri Penilaian Projek" }
     names: ["Dr. Khairul Anwar Sedek", "Siti Sarah Md Alias"]
+    note: { en: "with 3 student committee members", ms: "dibantu 3 AJK pelajar" }
   - role: { en: "Technical and Logistics", ms: "Teknikal dan Logistik" }
-    names: ["Mohd Faris Mohd Fuzi"]
-  - role: { en: "Opening and Closing Ceremonies", ms: "Majlis Perasmian Pembukaan dan Penutup" }
+    names: ["Mohd Faris Mohd Fuzi", "Mohd Fazril Izhar Mohd Idris"]
+    note: { en: "with 4 student committee members", ms: "dibantu 4 AJK pelajar" }
+  - role: { en: "Opening and Closing Ceremonies and Certificates", ms: "Majlis Perasmian Pembukaan, Penutup dan Sijil" }
     names: ["Romiza Md Nor"]
+    note: { en: "with 2 student committee members", ms: "dibantu 2 AJK pelajar" }
   - role: { en: "Certificates and Digital Design", ms: "Sijil dan Rekabentuk Digital" }
-    names: ["Ray Adderley Jm. Gining"]
+    names: ["Ray Adderley Jm. Gining", "Mohd Halimi Ab Hamid"]
+    note: { en: "with 1 student committee member", ms: "dibantu 1 AJK pelajar" }
   - role: { en: "Catering", ms: "Jamuan" }
     names: ["Rashidah Ramle"]
+    note: { en: "with 2 student committee members", ms: "dibantu 2 AJK pelajar" }
   - role: { en: "Proceedings Editors", ms: "Editor Prosiding" }
-    names: ["Mohammad Hafiz Ismail", "Dr. Khairul Anwar Sedek", "Mohd Nizam Osman", "Ros Syamsul Hamid", "Dr. Shakirah"]
+    names: ["Mohammad Hafiz Ismail", "Dr. Khairul Anwar Sedek", "Mohd Nizam Osman", "Ros Syamsul Hamid", "Ts. Dr. Siti Zulaiha Ahmad"]
 
 # Shows photos from an earlier edition until this edition has its own gallery.
 teaser:
