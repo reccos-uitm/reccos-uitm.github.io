@@ -13,7 +13,7 @@ tracks:
   - code: CS251
     name: { en: "Netcentric Computing", ms: "Pengkomputeran Netcentric" }
   - code: CS255
-    name: { en: "Data Communication & Networking", ms: "Komunikasi Data & Rangkaian" }
+    name: { en: "Computer Networks", ms: "Rangkaian Komputer" }
 
 programme:
   - time: { en: "8.00 – 8.30 am", ms: "8.00 – 8.30 pagi" }
