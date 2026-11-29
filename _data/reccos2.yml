@@ -22,7 +22,7 @@ tracks:
     groups: [RCDCS2515A, RCDCS2515B]
     students: 60
   - code: CDCS255
-    name: { en: "Data Communication & Networking", ms: "Komunikasi Data & Rangkaian" }
+    name: { en: "Computer Networks", ms: "Rangkaian Komputer" }
     groups: [RCDCS2555A, RCDCS2555B]
     students: 31
 
