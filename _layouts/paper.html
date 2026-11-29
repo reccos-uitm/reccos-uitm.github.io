@@ -9,6 +9,10 @@ layout: default
 {%- assign t = site.data.i18n -%}
 {%- assign ed = site.data.editions | where: "id", page.edition | first -%}
 {%- assign v = ed.proceedings -%}
+{%- comment -%} Did this paper win a prize at its edition? {%- endcomment -%}
+{%- assign wkey = "reccos" | append: page.edition -%}
+{%- assign award_w = false -%}{%- assign award_p = false -%}
+{%- for w in site.data[wkey].winners -%}{%- for p in w.places -%}{%- if p.paper == page.paper_id -%}{%- assign award_w = w -%}{%- assign award_p = p -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 {% include nav.html kind="paper" %}
 <main id="main" class="wrap page">
   <p class="crumb"><a href="/proceedings/" data-ms-href="/ms/proceedings/" data-ms="{{ t.proceedings.ms }}">{{ t.proceedings.en }}</a><span aria-hidden="true">›</span><a href="/{{ ed.id }}/proceedings/" data-ms-href="/ms/{{ ed.id }}/proceedings/">ReCCoS {{ ed.version }}</a><span aria-hidden="true">›</span><span><span data-ms="{{ t.pp.ms }}">{{ t.pp.en }}</span> {{ page.pages[0] }}–{{ page.pages[1] }}</span></p>
@@ -19,6 +23,15 @@ layout: default
         <p class="authors">{{ page.authors | join: ", " }}</p>
         <p class="aff">{{ page.affiliation | default: v.affiliation }}</p>
       </div>
+      {%- if award_p %}
+      {%- assign pk = "place_" | append: award_p.place %}
+      <div class="award">
+        <span class="label" data-ms="{{ t.award.ms }}">{{ t.award.en }}</span>
+        <b><span data-ms="{{ award_w.category.ms }}">{{ award_w.category.en }}</span> · <span data-ms="{{ t[pk].ms }}">{{ t[pk].en }}</span> · ReCCoS {{ ed.version }}</b>
+        <span data-ms="{{ award_w.programme.ms }}">{{ award_w.programme.en }}</span>
+        <a href="/{{ ed.id }}/#winners" data-ms-href="/ms/{{ ed.id }}/#winners" data-ms="{{ t.winners.ms }} ReCCoS {{ ed.version }}">{{ t.winners.en }} ReCCoS {{ ed.version }}</a>
+      </div>
+      {%- endif %}
       <div class="actions">
         <a class="btn" href="{{ page.pdf | relative_url }}">PDF · {{ page.pdf_kb }} KB</a>
         <a class="btn ghost" href="{{ v.pdf | relative_url }}" data-ms="{{ t.full_volume.ms }}">{{ t.full_volume.en }}</a>

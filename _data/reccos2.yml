@@ -92,11 +92,13 @@ teaser:
 gallery:          # add photos after the event, as in reccos1.yml
 album:
 
-# Winners, filled in on the day. Format:
+# Winners, filled in on the day (see reccos1.yml for a full example). Format:
 # winners:
 #   - category: { en: "Best Project", ms: "Projek Terbaik" }
-#     programme: CDCS240
+#     programme: { en: "Programme name in English", ms: "Nama program dalam Bahasa Melayu" }
 #     places:
-#       - { place: 1, name: "Student name", title: "Project title", supervisor: "Supervisor name" }
+#       - { place: 1, name: "Student name", supervisor: "Supervisor name", title: "Project title" }
+# Before the proceedings are out, write the project title. Once papers have IDs,
+# replace title with paper: rc2-0NN and the title and link come from the paper.
 winners:
 winners_note: { en: "Results for the Project and Poster categories in each programme are announced at the closing ceremony on 14 January 2027.", ms: "Keputusan Kategori Projek dan Kategori Poster bagi setiap program diumumkan semasa Majlis Penutup, 14 Januari 2027." }

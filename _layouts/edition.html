@@ -102,23 +102,39 @@ layout: default
   </div></section>
   {%- endif %}
 
+  {%- if c.winners %}
+  <section class="sec" id="winners"><div class="wrap">
+    <h2>{{ t.winners[lang] }}</h2>
+    <div class="winners">
+      {%- for w in c.winners %}
+      <div class="wcat">
+        <h3>{{ w.category[lang] }}</h3>
+        {%- if w.programme %}<p class="prog">{% if w.programme.en %}{{ w.programme[lang] }}{% else %}{{ w.programme }}{% endif %}</p>{% endif %}
+        <ol>
+          {%- for p in w.places %}
+          {%- assign pk = "place_" | append: p.place %}
+          {%- if p.paper %}{% assign wp = site.papers | where: "paper_id", p.paper | first %}{% else %}{% assign wp = false %}{% endif %}
+          {%- assign wtitle = p.title | default: wp.title %}
+          <li class="place-{{ p.place }}"><span class="place">{{ t[pk][lang] | default: p.place }}</span><div class="win">
+            <b>{{ p.name }}</b>
+            {%- if wtitle %}{% if wp %}<a href="{{ wp.url | relative_url }}" lang="en">{{ wtitle }}</a>{% else %}<span class="wt" lang="en">{{ wtitle }}</span>{% endif %}{% endif %}
+            {%- if p.supervisor %}<small>{{ t.supervisor[lang] }}: {{ p.supervisor }}</small>{% endif %}
+          </div></li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endfor %}
+    </div>
+  </div></section>
+  {%- endif %}
+
   <section class="sec"><div class="wrap two">
-    {%- if c.winners or c.winners_note %}
+    {%- unless c.winners %}{% if c.winners_note %}
     <div id="winners">
       <h2>{{ t.winners[lang] }}</h2>
-      {%- if c.winners %}
-      <div class="winners">
-        {%- for w in c.winners %}
-        <div class="wcat"><h3>{{ w.category[lang] }}{% if w.programme %} · {{ w.programme }}{% endif %}</h3>
-          <ol>{% for p in w.places %}<li><b>{{ p.name }}</b>{% if p.title %}<span>{{ p.title }}</span>{% endif %}{% if p.supervisor %}<small>{{ p.supervisor }}</small>{% endif %}</li>{% endfor %}</ol>
-        </div>
-        {%- endfor %}
-      </div>
-      {%- else %}
       <p class="sub">{{ c.winners_note[lang] }}</p>
-      {%- endif %}
     </div>
-    {%- endif %}
+    {%- endif %}{% endunless %}
     <div id="proceedings">
       <h2>{{ t.proceedings[lang] }}</h2>
       {%- if ed.proceedings %}

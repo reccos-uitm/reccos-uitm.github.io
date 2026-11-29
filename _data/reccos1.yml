@@ -89,5 +89,30 @@ gallery:
     size: wide
     caption: { en: "Exchange of souvenirs with the POLIMAS delegation", ms: "Pertukaran cenderahati bersama delegasi POLIMAS" }
 
-# Fill in when the official results are available (see reccos2.yml for the format).
+# Official ReCCoS 1.0 project winners.
+# paper: the winner's paper ID; the project title and link come from that paper's file.
 winners:
+  - category: { en: "Best Project", ms: "Projek Terbaik" }
+    programme: { en: "Bachelor of Information Technology (Hons.), Creative IT track", ms: "Sarjana Muda Teknologi Maklumat (Kepujian), trek IT Kreatif" }
+    places:
+      - { place: 1, name: "Fajrul Farihin Bin Mohammad Bokhori", supervisor: "Romiza Md Nor", paper: rc1-002 }
+      - { place: 2, name: "Ku Muhammad Fitri Bin Ku Zambree", supervisor: "Romiza Md Nor", paper: rc1-003 }
+      - { place: 3, name: "Ammar Irfan Bin Ibrahim", supervisor: "Dr. Mahfudzah Othman", paper: rc1-001 }
+  - category: { en: "Best Project", ms: "Projek Terbaik" }
+    programme: { en: "Bachelor of Information Technology (Hons.), Big Data track", ms: "Sarjana Muda Teknologi Maklumat (Kepujian), trek Data Raya" }
+    places:
+      - { place: 1, name: "Nurul Balqis Binti Badrul Hisham", supervisor: "Ts. Dr. Siti Zulaiha Ahmad", paper: rc1-032 }
+      - { place: 2, name: "Noor Fatihah Asyikin Binti Ramli", supervisor: "Azmi Abu Seman", paper: rc1-025 }
+      - { place: 3, name: "Nur Nabilah Binti Nordin", supervisor: "Ts. Dr. Norziana Yahya", paper: rc1-031 }
+  - category: { en: "Best Project", ms: "Projek Terbaik" }
+    programme: { en: "Bachelor of Computer Science (Hons.) Netcentric Computing", ms: "Sarjana Muda Sains Komputer (Kepujian) Pengkomputeran Netcentric" }
+    places:
+      - { place: 1, name: "Muhammad Nazreen Eidri Muda Bin Muda Alang @ Sabri", supervisor: "Ros Syamsul Hamid", paper: rc1-058 }
+      - { place: 2, name: "Muhamad Luqman Hakim Bin Muhamad Ali", supervisor: "Iman Hazwam Abd Halim", paper: rc1-057 }
+      - { place: 3, name: "Mohamad Afiq Bin Mohamad Sharifuzan", supervisor: "Mohd Nizam Osman", paper: rc1-048 }
+  - category: { en: "Best Project", ms: "Projek Terbaik" }
+    programme: { en: "Bachelor of Computer Science (Hons.) Computer Networks", ms: "Sarjana Muda Sains Komputer (Kepujian) Rangkaian Komputer" }
+    places:
+      - { place: 1, name: "Muhammad Amir Syaqirin Bin Mohd Zukri", supervisor: "Iman Hazwam Abd Halim", paper: rc1-069 }
+      - { place: 2, name: "Nursuqhibah Binti Mohd Na’in", supervisor: "Mohd Faris Mohd Fuzi", paper: rc1-077 }
+      - { place: 3, name: "Muhammad Afiq Bin Mazu", supervisor: "Rashidah Ramle", paper: rc1-068 }

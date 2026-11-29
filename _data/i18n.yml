@@ -55,6 +55,12 @@ no_match:         { en: "No paper matches your search. Try a supervisor's name o
 pp:               { en: "pp.", ms: "hlm." }
 volume_coming:    { en: "Proceedings for this edition will be published after the colloquium.", ms: "Prosiding edisi ini akan diterbitkan selepas kolokium." }
 
+supervisor:       { en: "Supervisor", ms: "Penyelia" }
+award:            { en: "Award", ms: "Anugerah" }
+place_1:          { en: "1st place", ms: "Tempat pertama" }
+place_2:          { en: "2nd place", ms: "Tempat kedua" }
+place_3:          { en: "3rd place", ms: "Tempat ketiga" }
+
 abstract:         { en: "Abstract", ms: "Abstrak" }
 keywords:         { en: "Keywords", ms: "Kata kunci" }
 cite:             { en: "Cite this paper", ms: "Petik kertas ini" }
