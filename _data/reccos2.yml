@@ -87,7 +87,7 @@ committee:
 # Shows photos from an earlier edition until this edition has its own gallery.
 teaser:
   edition: 1
-  files: [reccos1-03, reccos1-04, reccos1-05, reccos1-10]
+  files: [reccos1-03, reccos1-04, reccos1-05, reccos1-07]
 
 gallery:          # add photos after the event, as in reccos1.yml
 album:
