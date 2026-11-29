@@ -1,0 +1,42 @@
+# ReCCoS: Research Colloquium in Computer Sciences
+# Pusat Pengajian Sains Pengkomputeran, FSKM, UiTM Cawangan Perlis
+#
+# GitHub Pages builds this site with its own Jekyll on every push to main.
+# To start a new edition, see README.md.
+
+title: ReCCoS
+description: >-
+  Research Colloquium in Computer Sciences, Faculty of Computer and Mathematical
+  Sciences, Universiti Teknologi MARA Cawangan Perlis.
+url: https://reccos-uitm.github.io
+baseurl: ""
+lang: en
+timezone: Asia/Kuala_Lumpur
+
+# The edition the root address opens. Change it when a new edition is announced.
+current_edition: 2
+
+collections:
+  papers:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
+      lang: en
+
+plugins:
+  - jekyll-sitemap
+
+markdown: kramdown
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - tools/
+  - vendor/
+  - .jekyll-cache/

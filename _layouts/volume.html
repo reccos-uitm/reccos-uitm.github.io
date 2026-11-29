@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n -%}
+{%- assign ed = site.data.editions | where: "id", page.edition | first -%}
+{%- assign v = ed.proceedings -%}
+{%- if lang == "ms" -%}{%- assign L = "/ms" -%}{%- else -%}{%- assign L = "" -%}{%- endif -%}
+{%- assign papers = site.papers | where: "edition", ed.id | sort: "paper_id" -%}
+{% include nav.html kind="volume" %}
+<main id="main" class="wrap page">
+  <p class="crumb"><a href="{{ L }}/proceedings/">{{ t.proceedings[lang] }}</a><span aria-hidden="true">›</span><a href="{{ L }}/{{ ed.id }}/">ReCCoS {{ ed.version }} ({{ ed.year }})</a></p>
+  <div class="vol">
+    <aside class="vol-side">
+      {% include cover.html ed=ed %}
+      <dl class="meta">
+        <div><dt>{{ t.published[lang] }}</dt><dd>{{ v.date_text[lang] }}, {{ v.place }}</dd></div>
+        <div><dt>ISBN</dt><dd class="mono">{{ v.isbn }}</dd></div>
+        <div><dt>{{ t.publisher[lang] }}</dt><dd>{{ v.publisher }}</dd></div>
+        <div><dt>{{ t.licence[lang] }}</dt><dd><a href="{{ v.licence_url }}" rel="license">{{ v.licence }}</a></dd></div>
+        <div><dt>{{ t.editors[lang] }}</dt><dd>{{ v.editors | join: ", " }}</dd></div>
+      </dl>
+    </aside>
+    <div class="vol-main">
+      <h1 lang="en">{{ v.title }}</h1>
+      <p class="sub">{{ v.blurb[lang] }}</p>
+      <div class="actions">
+        <a class="btn" href="{{ v.pdf | relative_url }}">{{ t.full_volume_pdf[lang] }} · {{ v.pdf_mb }} MB</a>
+        {%- if v.preface %}<a class="btn ghost" href="#preface">{{ t.preface[lang] }}</a>{% endif %}
+        <a class="btn ghost" href="#cite-volume">{{ t.cite_volume[lang] }}</a>
+      </div>
+      <div class="tools">
+        <label for="q">{{ t.search_label[lang] }}</label>
+        <input id="q" type="search" placeholder="{{ t.search_ph[lang] }}" autocomplete="off">
+        <select id="sort" aria-label="{{ t.sort_page[lang] }} / {{ t.sort_title[lang] }}"><option value="page">{{ t.sort_page[lang] }}</option><option value="title">{{ t.sort_title[lang] }}</option></select>
+      </div>
+      <p class="count" id="count" aria-live="polite" data-t-some="{{ t.n_of_papers[lang] }}">{{ t.n_papers[lang] | replace: "%d", papers.size }} · {{ t.pp[lang] }} 1–{{ v.page_count }}</p>
+      <ol class="plist" id="plist">
+        {%- for p in papers %}
+        {%- capture q %}{{ p.paper_id }} {{ p.title }} {{ p.authors | join: " " }} {{ p.keywords | join: " " }}{% endcapture %}
+        <li data-q="{{ q | downcase | escape }}" data-title="{{ p.title | downcase | escape }}" data-order="{{ forloop.index }}"><a href="{{ p.url | relative_url }}"><span class="pg">{{ p.pages[0] }}</span><span class="rt" lang="en"><span class="ti">{{ p.title }}</span><span class="au">{{ p.authors | join: ", " }}</span></span></a></li>
+        {%- endfor %}
+      </ol>
+      <p class="empty" id="empty" hidden>{{ t.no_match[lang] }}</p>
+    </div>
+  </div>
+  {%- if v.preface %}
+  <section class="block" id="preface">
+    <h2>{{ t.preface[lang] }}</h2>
+    <div class="prose" lang="en">{{ v.preface | markdownify }}</div>
+  </section>
+  {%- endif %}
+  {%- assign lb = "{" -%}{%- assign rb = "}" %}
+  <section class="block" id="cite-volume">
+    <h2>{{ t.cite_volume[lang] }}</h2>
+    {%- capture vbib -%}
+@proceedings{{ lb }}reccos{{ ed.year }},
+  title     = {{ lb }}{{ v.title }}{{ rb }},
+  editor    = {{ lb }}{% for e in v.editors %}{{ lb }}{{ e | remove: "Dr. " }}{{ rb }}{% unless forloop.last %} and {% endunless %}{% endfor %}{{ rb }},
+  year      = {{ lb }}{{ v.date | date: "%Y" }}{{ rb }},
+  publisher = {{ lb }}{{ v.publisher }}{{ rb }},
+  address   = {{ lb }}{{ v.place }}{{ rb }},
+  isbn      = {{ lb }}{{ v.isbn }}{{ rb }},
+  url       = {{ lb }}{{ page.url | remove_first: "/ms" | absolute_url }}{{ rb }}
+{{ rb }}
+    {%- endcapture %}
+    <pre>{{ vbib | escape }}</pre>
+  </section>
+</main>

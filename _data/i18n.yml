@@ -1,0 +1,75 @@
+# Interface text in English (en) and Bahasa Melayu (ms).
+# Layouts read these as site.data.i18n.<key>[lang]. Keep both languages filled in.
+
+faculty:          { en: "Faculty of Computer and Mathematical Sciences · UiTM Perlis Branch", ms: "Fakulti Sains Komputer dan Matematik · UiTM Cawangan Perlis" }
+address:          { en: "Faculty of Computer and Mathematical Sciences, Universiti Teknologi MARA Perlis Branch, Arau Campus, 02600 Arau, Perlis, Malaysia", ms: "Fakulti Sains Komputer dan Matematik, Universiti Teknologi MARA Cawangan Perlis, Kampus Arau, 02600 Arau, Perlis" }
+language:         { en: "Language", ms: "Bahasa" }
+skip:             { en: "Skip to content", ms: "Langkau ke kandungan" }
+
+info:             { en: "Info", ms: "Info" }
+programme:        { en: "Programme", ms: "Aturcara" }
+tracks:           { en: "Tracks", ms: "Bidang" }
+committee:        { en: "Committee", ms: "Jawatankuasa" }
+gallery:          { en: "Gallery", ms: "Galeri" }
+winners:          { en: "Winners", ms: "Pemenang" }
+proceedings:      { en: "Proceedings", ms: "Prosiding" }
+editions:         { en: "Editions", ms: "Edisi" }
+all_volumes:      { en: "All proceedings", ms: "Semua prosiding" }
+
+archived:         { en: "Archived edition", ms: "Edisi arkib" }
+days_to_go:       { en: "%d days to go", ms: "%d hari lagi" }
+tomorrow:         { en: "Tomorrow", ms: "Esok" }
+today:            { en: "Today", ms: "Hari ini" }
+held:             { en: "Held", ms: "Telah berlangsung" }
+students:         { en: "students", ms: "pelajar" }
+papers:           { en: "papers", ms: "kertas" }
+view_photos:      { en: "View photos", ms: "Lihat gambar" }
+full_album:       { en: "Full album", ms: "Album penuh" }
+photos_from:      { en: "photos from", ms: "gambar dari" }
+photo_paper_hint: { en: "Photos marked with a paper ID link to that paper.", ms: "Gambar bertanda ID kertas dipautkan ke kertas tersebut." }
+see_gallery:      { en: "See the gallery", ms: "Lihat galeri" }
+in_pictures:      { en: "in pictures", ms: "dalam gambar" }
+open_proceedings: { en: "Open the proceedings", ms: "Buka prosiding" }
+read_paper:       { en: "Read the paper", ms: "Baca kertas" }
+photo:            { en: "Photo", ms: "Gambar" }
+of:               { en: "of", ms: "daripada" }
+close:            { en: "Close", ms: "Tutup" }
+previous_photo:   { en: "Previous photo", ms: "Gambar sebelumnya" }
+next_photo:       { en: "Next photo", ms: "Gambar seterusnya" }
+
+published:        { en: "Published", ms: "Diterbitkan" }
+publisher:        { en: "Publisher", ms: "Penerbit" }
+licence:          { en: "Licence", ms: "Lesen" }
+editors:          { en: "Editors", ms: "Editor" }
+full_volume_pdf:  { en: "Full volume PDF", ms: "PDF jilid penuh" }
+full_volume:      { en: "Full volume", ms: "Jilid penuh" }
+preface:          { en: "Preface", ms: "Prakata" }
+cite_volume:      { en: "Cite this volume", ms: "Petik jilid ini" }
+search_label:     { en: "Search titles, authors and keywords", ms: "Cari tajuk, pengarang dan kata kunci" }
+search_ph:        { en: "e.g. IoT, dashboard, a supervisor's name", ms: "cth. IoT, papan pemuka, nama penyelia" }
+sort_page:        { en: "Page order", ms: "Ikut halaman" }
+sort_title:       { en: "Title A–Z", ms: "Tajuk A–Z" }
+n_papers:         { en: "%d papers", ms: "%d kertas" }
+n_of_papers:      { en: "%d of %t papers", ms: "%d daripada %t kertas" }
+no_match:         { en: "No paper matches your search. Try a supervisor's name or a keyword such as IoT.", ms: "Tiada kertas sepadan dengan carian anda. Cuba nama penyelia atau kata kunci seperti IoT." }
+pp:               { en: "pp.", ms: "hlm." }
+volume_coming:    { en: "Proceedings for this edition will be published after the colloquium.", ms: "Prosiding edisi ini akan diterbitkan selepas kolokium." }
+
+abstract:         { en: "Abstract", ms: "Abstrak" }
+keywords:         { en: "Keywords", ms: "Kata kunci" }
+cite:             { en: "Cite this paper", ms: "Petik kertas ini" }
+copy:             { en: "Copy", ms: "Salin" }
+copied:           { en: "Copied", ms: "Disalin" }
+select_copy:      { en: "Selected. Press Ctrl+C to copy.", ms: "Dipilih. Tekan Ctrl+C untuk menyalin." }
+published_in:     { en: "Published in", ms: "Diterbitkan dalam" }
+date:             { en: "Date", ms: "Tarikh" }
+paper_id:         { en: "Paper ID", ms: "ID kertas" }
+track:            { en: "Track", ms: "Bidang" }
+previous:         { en: "Previous", ms: "Sebelumnya" }
+next:             { en: "Next", ms: "Seterusnya" }
+cite_note:        { en: "Malay names have no family name, so the APA line inverts the last word by default. Editors can correct it in the paper's file.", ms: "Nama Melayu tidak mempunyai nama keluarga, jadi baris APA menyongsangkan perkataan terakhir secara lalai. Editor boleh membetulkannya dalam fail kertas." }
+licence_note:     { en: "Proceedings licensed CC BY-SA 4.0. Papers © their authors.", ms: "Prosiding berlesen CC BY-SA 4.0. Hak cipta kertas milik pengarang." }
+
+not_found_title:  { en: "Page not found", ms: "Halaman tidak dijumpai" }
+not_found_text:   { en: "This address does not exist on the ReCCoS site. It may have been typed incorrectly.", ms: "Alamat ini tiada di laman ReCCoS. Mungkin alamat tersilap taip." }
+go_current:       { en: "Go to the current edition", ms: "Pergi ke edisi semasa" }

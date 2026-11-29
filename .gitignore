@@ -1,0 +1,11 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+Gemfile.lock
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+.claude/

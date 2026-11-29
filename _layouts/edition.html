@@ -1,0 +1,140 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n -%}
+{%- assign ed = site.data.editions | where: "id", page.edition | first -%}
+{%- assign key = "reccos" | append: page.edition -%}
+{%- assign c = site.data[key] -%}
+{%- if lang == "ms" -%}{%- assign L = "/ms" -%}{%- else -%}{%- assign L = "" -%}{%- endif -%}
+{%- assign editions = site.data.editions | sort: "id" -%}
+{%- assign np = site.papers | where: "edition", ed.id | size -%}
+{%- assign gdir = "/assets/img/" | append: ed.id | append: "/gallery/" -%}
+{% include nav.html kind="edition" %}
+<main id="main">
+  <section class="hero{% if ed.hero %} photo{% endif %}" id="info"{% if ed.hero %} style="background-image: linear-gradient(100deg, rgba(19,26,90,.94) 0%, rgba(19,26,90,.8) 50%, rgba(19,26,90,.42) 100%), url('{{ ed.hero | relative_url }}')"{% endif %}>
+    {%- unless ed.hero %}{% include hex-art.html %}{% endunless %}
+    <div class="wrap hero-in">
+      {%- if ed.status == "archived" %}
+      <span class="chip">{{ t.archived[lang] }}</span>
+      {%- else %}
+      <p class="eyebrow">{{ t.faculty[lang] }}</p>
+      {%- endif %}
+      <h1>{{ ed.title }} <span>ReCCoS {{ ed.version }}</span></h1>
+      <p class="when"><span>{{ ed.date_text[lang] }}</span><span>{{ ed.time[lang] }}</span><span>{{ ed.venue[lang] }}</span></p>
+      {%- if ed.status == "upcoming" and ed.start %}
+      <p class="count" data-countdown="{{ ed.start }}" data-t-days="{{ t.days_to_go[lang] }}" data-t-tomorrow="{{ t.tomorrow[lang] }}" data-t-today="{{ t.today[lang] }}" data-t-held="{{ t.held[lang] }}" hidden><i></i><span></span></p>
+      {%- endif %}
+      <div class="actions">
+        {%- if ed.proceedings %}<a class="btn{% if ed.hero %} light{% endif %}" href="{{ L }}/{{ ed.id }}/proceedings/">{{ t.proceedings[lang] }} · {{ np }} {{ t.papers[lang] }}</a>{% endif %}
+        {%- if c.gallery %}<a class="btn{% if ed.hero %} line{% else %} ghost{% endif %}" href="#gallery">{{ t.view_photos[lang] }}</a>{% endif %}
+        {%- for a in c.actions %}<a class="btn{% if a.style %} {{ a.style }}{% endif %}" href="{% if a.localized %}{{ L }}{% endif %}{{ a.path }}">{{ a.label[lang] }}</a>{% endfor %}
+      </div>
+      <nav class="switch" aria-label="{{ t.editions[lang] }}"><span>{{ t.editions[lang] }}:</span>{% for e in editions %}<a href="{{ L }}/{{ e.id }}/"{% if e.id == ed.id %} aria-current="page"{% endif %}>{{ e.version }}</a>{% endfor %}</nav>
+    </div>
+  </section>
+
+  {%- if c.stats %}
+  <div class="stats"><div class="wrap stats-in">
+    {%- for s in c.stats %}<div><b>{{ s.n }}</b><span>{{ s.label[lang] }}</span></div>{% endfor %}
+  </div></div>
+  {%- endif %}
+
+  {%- if c.tracks %}
+  <section class="sec" id="tracks"><div class="wrap">
+    <h2>{{ t.tracks[lang] }}</h2>
+    <div class="tracks">
+      {%- for tr in c.tracks %}
+      <div class="track"><span class="code">{{ tr.code }}</span><h3>{{ tr.name[lang] }}</h3>{% if tr.groups %}<p>{{ tr.groups | join: " · " }}</p>{% endif %}{% if tr.students %}<span class="n">{{ tr.students }} {{ t.students[lang] }}</span>{% endif %}</div>
+      {%- endfor %}
+    </div>
+  </div></section>
+  {%- endif %}
+
+  {%- if c.programme %}
+  <section class="sec" id="programme"><div class="wrap">
+    <h2>{{ t.programme[lang] }}</h2>
+    <ol class="sched">
+      {%- for p in c.programme %}
+      <li><span class="time">{{ p.time[lang] }}</span><span>{{ p.item[lang] }}{% if p.detail %}<small>{{ p.detail[lang] }}</small>{% endif %}</span></li>
+      {%- endfor %}
+    </ol>
+  </div></section>
+  {%- endif %}
+
+  {%- if c.committee %}
+  <section class="sec" id="committee"><div class="wrap">
+    <h2>{{ t.committee[lang] }}</h2>
+    <div class="ajk">
+      {%- for m in c.committee %}
+      <div><span class="role">{{ m.role[lang] }}</span>{% for n in m.names %}<span class="name">{{ n }}</span>{% endfor %}{% if m.note %}<span class="note">{{ m.note[lang] }}</span>{% endif %}</div>
+      {%- endfor %}
+    </div>
+  </div></section>
+  {%- endif %}
+
+  {%- if c.gallery %}
+  {%- assign tagged = c.gallery | where_exp: "g", "g.paper" | size %}
+  <section class="sec" id="gallery"><div class="wrap">
+    <div class="headrow"><h2>{{ t.gallery[lang] }}</h2>{% if c.album %}<a href="{{ c.album }}" rel="noopener">{{ t.full_album[lang] }}</a>{% endif %}</div>
+    <p class="sub">{{ c.gallery | size }} {{ t.photos_from[lang] }} {{ ed.date_text[lang] }}.{% if tagged > 0 %} {{ t.photo_paper_hint[lang] }}{% endif %}</p>
+    <div class="gal">
+      {%- for g in c.gallery %}
+      <a class="tile{% if g.size %} {{ g.size }}{% endif %}" href="{{ gdir }}{{ g.file }}.webp" data-lb data-caption="{{ g.caption[lang] | escape }}"{% if g.paper %} data-paper="/{{ ed.id }}/papers/{{ g.paper }}/" data-paper-id="{{ g.paper }}"{% endif %}>
+        <img src="{{ gdir }}{{ g.file }}{% unless g.size == 'big' %}-t{% endunless %}.webp" alt="{{ g.caption[lang] | escape }}" loading="lazy" decoding="async">
+        {%- if g.paper %}<span class="tag">{{ g.paper }}</span>{% endif %}
+      </a>
+      {%- endfor %}
+    </div>
+  </div></section>
+  {%- elsif c.teaser %}
+  {%- assign te = site.data.editions | where: "id", c.teaser.edition | first %}
+  {%- assign tkey = "reccos" | append: te.id %}
+  {%- assign tgal = site.data[tkey].gallery %}
+  <section class="sec" id="gallery"><div class="wrap">
+    <div class="headrow"><h2>ReCCoS {{ te.version }} {{ t.in_pictures[lang] }}</h2><a href="{{ L }}/{{ te.id }}/#gallery">{{ t.see_gallery[lang] }}</a></div>
+    <div class="teaser">
+      {%- for f in c.teaser.files %}
+      {%- assign tg = tgal | where: "file", f | first %}
+      <a class="tile" href="{{ L }}/{{ te.id }}/#gallery"><img src="/assets/img/{{ te.id }}/gallery/{{ f }}-t.webp" alt="{{ tg.caption[lang] | escape }}" loading="lazy" decoding="async"></a>
+      {%- endfor %}
+    </div>
+  </div></section>
+  {%- endif %}
+
+  <section class="sec"><div class="wrap two">
+    {%- if c.winners or c.winners_note %}
+    <div id="winners">
+      <h2>{{ t.winners[lang] }}</h2>
+      {%- if c.winners %}
+      <div class="winners">
+        {%- for w in c.winners %}
+        <div class="wcat"><h3>{{ w.category[lang] }}{% if w.programme %} · {{ w.programme }}{% endif %}</h3>
+          <ol>{% for p in w.places %}<li><b>{{ p.name }}</b>{% if p.title %}<span>{{ p.title }}</span>{% endif %}{% if p.supervisor %}<small>{{ p.supervisor }}</small>{% endif %}</li>{% endfor %}</ol>
+        </div>
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <p class="sub">{{ c.winners_note[lang] }}</p>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    <div id="proceedings">
+      <h2>{{ t.proceedings[lang] }}</h2>
+      {%- if ed.proceedings %}
+      <a class="proc" href="{{ L }}/{{ ed.id }}/proceedings/">{% include cover.html ed=ed small=true %}<span class="proc-text"><b>{{ np }} {{ t.papers[lang] }} · ISBN {{ ed.proceedings.isbn }}</b><span>{{ t.published[lang] }} {{ ed.proceedings.date_text[lang] }}</span><span class="go">{{ t.open_proceedings[lang] }} →</span></span></a>
+      {%- else %}
+      <p class="sub">{{ t.volume_coming[lang] }}</p>
+      <p><a href="{{ L }}/proceedings/">{{ t.all_volumes[lang] }} →</a></p>
+      {%- endif %}
+    </div>
+  </div></section>
+</main>
+{%- if c.gallery %}
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="{{ t.gallery[lang] }}" data-t-of="{{ t.of[lang] }}" data-t-read="{{ t.read_paper[lang] }}">
+  <figure><img alt=""><figcaption><span class="lb-cap"></span><span class="lb-meta"><span class="lb-n"></span><a class="lb-paper" hidden></a></span></figcaption></figure>
+  <button type="button" class="lb-btn lb-close" aria-label="{{ t.close[lang] }}">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="{{ t.previous_photo[lang] }}">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="{{ t.next_photo[lang] }}">›</button>
+</div>
+{%- endif %}

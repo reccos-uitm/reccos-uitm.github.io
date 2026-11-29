@@ -1,0 +1,23 @@
+---
+layout: default
+title: "Page not found · ReCCoS"
+single_language: true
+sitemap: false
+permalink: /404.html
+---
+{%- assign t = site.data.i18n -%}
+{%- assign lang = "en" -%}
+{%- assign ed = site.data.editions | where: "id", site.current_edition | first -%}
+<header class="nav" id="top"><div class="wrap nav-in"><a class="logo" href="/{{ site.current_edition }}/">{% include logo.svg %}<span>ReCCoS</span></a></div></header>
+<main id="main" class="wrap page notfound">
+  <div lang="en">
+    <h1>{{ t.not_found_title.en }}</h1>
+    <p class="sub">{{ t.not_found_text.en }}</p>
+    <p><a class="btn" href="/{{ site.current_edition }}/">{{ t.go_current.en }}</a> <a class="btn ghost" href="/proceedings/">{{ t.proceedings.en }}</a></p>
+  </div>
+  <div lang="ms">
+    <h2>{{ t.not_found_title.ms }}</h2>
+    <p class="sub">{{ t.not_found_text.ms }}</p>
+    <p><a class="btn" href="/ms/{{ site.current_edition }}/">{{ t.go_current.ms }}</a> <a class="btn ghost" href="/ms/proceedings/">{{ t.proceedings.ms }}</a></p>
+  </div>
+</main>

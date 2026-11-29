@@ -1,0 +1,93 @@
+# Page content for ReCCoS 1.0 (29 January 2026).
+# Source: Kertas Kerja ReCCoS 1.0 (signed) and the ReCCoS 1.0 proceedings.
+
+stats:
+  - { n: "82", label: { en: "papers published", ms: "kertas diterbitkan" } }
+  - { n: "3", label: { en: "programmes", ms: "program" } }
+  - { n: "15", label: { en: "committee members", ms: "ahli jawatankuasa" } }
+  - { n: "POLIMAS", label: { en: "visiting institution", ms: "institusi pelawat" } }
+
+tracks:
+  - code: CS240
+    name: { en: "Information Technology", ms: "Teknologi Maklumat" }
+  - code: CS251
+    name: { en: "Netcentric Computing", ms: "Pengkomputeran Netcentric" }
+  - code: CS255
+    name: { en: "Data Communication & Networking", ms: "Komunikasi Data & Rangkaian" }
+
+programme:
+  - time: { en: "8.00 – 8.30 am", ms: "8.00 – 8.30 pagi" }
+    item: { en: "Registration", ms: "Pendaftaran" }
+  - time: { en: "8.30 am – 12.00 noon", ms: "8.30 pagi – 12.00 tengah hari" }
+    item: { en: "Project and poster presentations", ms: "Persembahan projek dan pembentangan poster" }
+  - time: { en: "12.30 – 2.00 pm", ms: "12.30 tengah hari – 2.00 petang" }
+    item: { en: "Closing ceremony", ms: "Majlis Perasmian Penutup" }
+    detail: { en: "Address by the Rector of UiTM Perlis Branch · ReCCoS 1.0 montage · Best project and best presentation prizes for each programme · Photographs", ms: "Ucapan perasmian Rektor UiTM Cawangan Perlis · Tayangan montaj ReCCoS 1.0 · Hadiah projek terbaik dan pembentangan terbaik bagi setiap program · Sesi fotografi" }
+
+committee:
+  - role: { en: "Patron", ms: "Penaung" }
+    names: ["Prof. Madya Dr. Ahmad Nizan Mat Noor"]
+    note: { en: "Rector, UiTM Perlis Branch", ms: "Rektor UiTM Cawangan Perlis" }
+  - role: { en: "Advisers", ms: "Penasihat" }
+    names: ["Dr. Nur Fatihah Fauzi", "Rafiza Ruslan"]
+  - role: { en: "Programme Director", ms: "Pengarah Program" }
+    names: ["Nurul Hidayah Ahmad Zukri"]
+  - role: { en: "Deputy Director", ms: "Timbalan Pengarah" }
+    names: ["Nur Khairani Kamarudin"]
+  - role: { en: "Secretary", ms: "Setiausaha" }
+    names: ["Dr. Nurtihah Mohamed Noor"]
+  - role: { en: "Treasurer", ms: "Bendahari" }
+    names: ["Mohd Nizam Osman"]
+  - role: { en: "Exhibition", ms: "Pameran" }
+    names: ["Dr. Khairul Anwar Sedek", "Dr. Nurtihah Mohamed Noor", "Nurul Hidayah Ahmad Zukri", "Nur Khairani Kamarudin"]
+  - role: { en: "Registration", ms: "Pendaftaran" }
+    names: ["Siti Sarah Md Alias"]
+  - role: { en: "Technical and Logistics", ms: "Teknikal dan Logistik" }
+    names: ["Mohd Faris Mohd Fuzi"]
+  - role: { en: "Closing Ceremony", ms: "Majlis Perasmian Penutup" }
+    names: ["Romiza Md Nor"]
+  - role: { en: "Certificates and Digital Design", ms: "Sijil dan Rekabentuk Digital" }
+    names: ["Ray Adderley Jm. Gining"]
+  - role: { en: "Catering", ms: "Jamuan" }
+    names: ["Rashidah Ramle"]
+  - role: { en: "Proceedings Editors", ms: "Editor Prosiding" }
+    names: ["Mohammad Hafiz Ismail", "Dr. Khairul Anwar Sedek", "Dr. Nurtihah Mohamed Noor", "Nurul Hidayah Ahmad Zukri", "Nur Khairani Kamarudin"]
+
+# Photos are in assets/img/1/gallery/ (made with tools/prepare_photos.py).
+# size: big (2x2 tile) | wide (2x1 tile) | leave out for a normal tile.
+# paper: the paper ID shown on the booth, linked from the photo.
+album:            # link to the full Facebook album, when there is one
+gallery:
+  - file: reccos1-01
+    size: wide
+    caption: { en: "Opening of ReCCoS 1.0, 29 January 2026", ms: "Pembukaan ReCCoS 1.0, 29 Januari 2026" }
+  - file: reccos1-02
+    caption: { en: "The official address", ms: "Ucapan perasmian" }
+  - file: reccos1-03
+    size: big
+    caption: { en: "The poster and project exhibition", ms: "Pameran poster dan projek" }
+  - file: reccos1-04
+    paper: rc1-005
+    caption: { en: "Speech emotion recognition for university students", ms: "Pengecaman emosi melalui pertuturan dalam kalangan pelajar universiti" }
+  - file: reccos1-05
+    paper: rc1-034
+    caption: { en: "An analytical dashboard for sleep quality among patients", ms: "Papan pemuka analitik kualiti tidur dalam kalangan pesakit" }
+  - file: reccos1-06
+    paper: rc1-032
+    caption: { en: "A visualisation dashboard for harmful substances in cosmetic products", ms: "Papan pemuka visualisasi bahan berbahaya dalam produk kosmetik" }
+  - file: reccos1-07
+    paper: rc1-003
+    caption: { en: "A real-time geolocation app for domestic services", ms: "Aplikasi geolokasi masa nyata untuk perkhidmatan domestik" }
+  - file: reccos1-08
+    paper: rc1-011
+    caption: { en: "Booths for blood donation trends and a modest-style outfit recommender", ms: "Gerai projek trend derma darah dan pengesyor pakaian sopan" }
+  - file: reccos1-09
+    caption: { en: "An evaluator reviews a project at its booth", ms: "Penilai menilai projek di gerai pelajar" }
+  - file: reccos1-10
+    caption: { en: "POLIMAS visitors at a project booth", ms: "Pelawat POLIMAS di gerai projek" }
+  - file: reccos1-11
+    size: wide
+    caption: { en: "Exchange of souvenirs with the POLIMAS delegation", ms: "Pertukaran cenderahati bersama delegasi POLIMAS" }
+
+# Fill in when the official results are available (see reccos2.yml for the format).
+winners:

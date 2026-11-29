@@ -1,0 +1,8 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n -%}
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span data-ms="{{ t.address.ms }}">{{ t.address[lang] }}</span>
+    <span><span data-ms="{{ t.licence_note.ms }}">{{ t.licence_note[lang] }}</span> © {{ site.time | date: "%Y" }} FSKM UiTM Cawangan Perlis</span>
+  </div>
+</footer>

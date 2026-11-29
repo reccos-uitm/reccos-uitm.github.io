@@ -1,0 +1,55 @@
+<!doctype html>
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n -%}
+{%- assign ed = site.data.editions | where: "id", page.edition | first -%}
+{%- if page.collection == "papers" -%}
+  {%- assign full_title = page.title | append: " · ReCCoS " | append: ed.version -%}
+  {%- assign desc = page.excerpt | strip_html | strip_newlines | truncate: 290 -%}
+  {%- assign og_type = "article" -%}
+{%- else -%}
+  {%- assign full_title = page.title | default: site.title -%}
+  {%- assign desc = page.description | default: site.description | strip_newlines -%}
+  {%- assign og_type = "website" -%}
+{%- endif -%}
+{%- assign og_image = ed.hero | default: site.og_image | default: "/assets/img/1/gallery/reccos1-03.webp" %}
+<html lang="{{ lang }}"{% if page.collection == "papers" %} data-labels{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- unless page.collection == "papers" or page.single_language %}
+{%- if lang == "ms" -%}
+  {%- assign en_url = page.url | remove_first: "/ms" -%}{%- assign ms_url = page.url -%}
+{%- else -%}
+  {%- assign en_url = page.url -%}{%- assign ms_url = page.url | prepend: "/ms" -%}
+{%- endif %}
+<link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+<link rel="alternate" hreflang="ms" href="{{ ms_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
+{%- endunless %}
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="ReCCoS">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ og_image | absolute_url }}">
+<meta property="og:locale" content="{% if lang == 'ms' %}ms_MY{% else %}en_GB{% endif %}">
+{%- if page.collection == "papers" %}
+{% include scholar-meta.html %}
+{%- endif %}
+<meta name="theme-color" content="#131a5a">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<a class="skip" href="#main"{% if page.collection == "papers" %} data-ms="{{ t.skip.ms }}"{% endif %}>{{ t.skip[lang] }}</a>
+{{ content }}
+{% include footer.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

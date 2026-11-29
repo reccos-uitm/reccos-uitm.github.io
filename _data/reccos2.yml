@@ -1,0 +1,96 @@
+# Page content for ReCCoS 2.0 (14 January 2027).
+# Source: Kertas Kerja ReCCoS 2.0 (draft). Update when the paper is approved.
+
+stats:
+  - { n: "144", label: { en: "FSKM students", ms: "pelajar FSKM" } }
+  - { n: "6", label: { en: "groups in 3 programmes", ms: "kumpulan, 3 program" } }
+  - { n: "70", label: { en: "POLIMAS delegates", ms: "delegasi POLIMAS" } }
+  - { n: "234", label: { en: "expected attendance", ms: "jumlah kehadiran" } }
+
+# Buttons under the date. localized: true adds /ms in front of the path on Malay pages.
+actions:
+  - { path: /1/proceedings/, localized: true, label: { en: "ReCCoS 1.0 proceedings", ms: "Prosiding ReCCoS 1.0" } }
+  - { path: /1/#gallery, localized: true, style: ghost, label: { en: "ReCCoS 1.0 gallery", ms: "Galeri ReCCoS 1.0" } }
+
+tracks:
+  - code: CDCS240
+    name: { en: "Information Technology", ms: "Teknologi Maklumat" }
+    groups: [RCDCS2405A, RCDCS2405B]
+    students: 53
+  - code: CDCS251
+    name: { en: "Netcentric Computing", ms: "Pengkomputeran Netcentric" }
+    groups: [RCDCS2515A, RCDCS2515B]
+    students: 60
+  - code: CDCS255
+    name: { en: "Data Communication & Networking", ms: "Komunikasi Data & Rangkaian" }
+    groups: [RCDCS2555A, RCDCS2555B]
+    students: 31
+
+programme:
+  - time: { en: "8.00 – 8.30 am", ms: "8.00 – 8.30 pagi" }
+    item: { en: "Registration and exhibition set-up", ms: "Pendaftaran peserta dan penyediaan ruang pameran" }
+  - time: { en: "8.30 – 9.00 am", ms: "8.30 – 9.00 pagi" }
+    item: { en: "Arrival of the POLIMAS delegation, committee, evaluators and guests", ms: "Ketibaan delegasi POLIMAS, AJK, panel penilai dan tetamu jemputan" }
+  - time: { en: "9.00 – 9.30 am", ms: "9.00 – 9.30 pagi" }
+    item: { en: "Opening ceremony", ms: "Majlis Perasmian Pembukaan" }
+    detail: { en: "Welcome by the ReCCoS 2.0 Director · Opening address by the Rector of UiTM Perlis Branch", ms: "Ucapan aluan Pengarah ReCCoS 2.0 · Ucapan perasmian Rektor UiTM Cawangan Perlis" }
+  - time: { en: "9.30 – 10.30 am", ms: "9.30 – 10.30 pagi" }
+    item: { en: "Special lecture", ms: "Ceramah Khas / Wacana Ilmu" }
+  - time: { en: "10.30 – 11.00 am", ms: "10.30 – 11.00 pagi" }
+    item: { en: "Morning tea and guests' tour of the exhibition", ms: "Kudapan pagi dan lawatan tetamu ke ruang pameran" }
+  - time: { en: "11.00 am – 1.00 pm", ms: "11.00 pagi – 1.00 petang" }
+    item: { en: "Project and poster presentations (session 1)", ms: "Persembahan projek dan pembentangan poster (Sesi 1)" }
+  - time: { en: "1.00 – 2.30 pm", ms: "1.00 – 2.30 petang" }
+    item: { en: "Lunch and Zohor prayers", ms: "Rehat, makan tengah hari dan solat Zohor" }
+  - time: { en: "2.30 – 4.00 pm", ms: "2.30 – 4.00 petang" }
+    item: { en: "Project and poster presentations (session 2)", ms: "Persembahan projek dan pembentangan poster (Sesi 2)" }
+    detail: { en: "Evaluation by internal and external panels · Session with POLIMAS students and lecturers", ms: "Penilaian oleh panel penilai dalaman dan luar · Sesi interaksi bersama pelajar dan pensyarah POLIMAS" }
+  - time: { en: "4.00 – 5.00 pm", ms: "4.00 – 5.00 petang" }
+    item: { en: "Closing ceremony", ms: "Majlis Perasmian Penutup" }
+    detail: { en: "Closing address by the Deputy Rector (Academic Affairs) · ReCCoS 2.0 montage · Prize presentation · Photographs", ms: "Ucapan penutup Timbalan Rektor HEA · Tayangan montaj ReCCoS 2.0 · Majlis penyampaian hadiah · Sesi fotografi" }
+
+committee:
+  - role: { en: "Patron", ms: "Penaung" }
+    names: ["Prof. Madya Dr. Ahmad Nizan Mat Noor"]
+    note: { en: "Rector, UiTM Perlis Branch", ms: "Rektor UiTM Cawangan Perlis" }
+  - role: { en: "Advisers", ms: "Penasihat" }
+    names: ["Dr. Nur Fatihah Fauzi", "Rafiza Ruslan"]
+  - role: { en: "Programme Director", ms: "Pengarah Program" }
+    names: ["Ros Syamsul Hamid"]
+  - role: { en: "Deputy Director", ms: "Timbalan Pengarah" }
+    names: ["Dr. Shakirah"]
+  - role: { en: "Secretary", ms: "Setiausaha" }
+    names: ["Dr. Nurtihah Mohamed Noor"]
+  - role: { en: "Treasurer", ms: "Bendahari" }
+    names: ["Mohd Nizam Osman"]
+  - role: { en: "Exhibition", ms: "Pameran" }
+    names: ["Dr. Khairul Anwar Sedek", "Dr. Shakirah", "Ros Syamsul Hamid", "Mohd Nizam Osman", "Rafiza Ruslan"]
+  - role: { en: "Registration and Judging", ms: "Pendaftaran dan Juri Penilaian" }
+    names: ["Dr. Khairul Anwar Sedek", "Siti Sarah Md Alias"]
+  - role: { en: "Technical and Logistics", ms: "Teknikal dan Logistik" }
+    names: ["Mohd Faris Mohd Fuzi"]
+  - role: { en: "Opening and Closing Ceremonies", ms: "Majlis Perasmian Pembukaan dan Penutup" }
+    names: ["Romiza Md Nor"]
+  - role: { en: "Certificates and Digital Design", ms: "Sijil dan Rekabentuk Digital" }
+    names: ["Ray Adderley Jm. Gining"]
+  - role: { en: "Catering", ms: "Jamuan" }
+    names: ["Rashidah Ramle"]
+  - role: { en: "Proceedings Editors", ms: "Editor Prosiding" }
+    names: ["Mohammad Hafiz Ismail", "Dr. Khairul Anwar Sedek", "Mohd Nizam Osman", "Ros Syamsul Hamid", "Dr. Shakirah"]
+
+# Shows photos from an earlier edition until this edition has its own gallery.
+teaser:
+  edition: 1
+  files: [reccos1-03, reccos1-04, reccos1-05, reccos1-10]
+
+gallery:          # add photos after the event, as in reccos1.yml
+album:
+
+# Winners, filled in on the day. Format:
+# winners:
+#   - category: { en: "Best Project", ms: "Projek Terbaik" }
+#     programme: CDCS240
+#     places:
+#       - { place: 1, name: "Student name", title: "Project title", supervisor: "Supervisor name" }
+winners:
+winners_note: { en: "Results for the Project and Poster categories in each programme are announced at the closing ceremony on 14 January 2027.", ms: "Keputusan Kategori Projek dan Kategori Poster bagi setiap program diumumkan semasa Majlis Penutup, 14 Januari 2027." }

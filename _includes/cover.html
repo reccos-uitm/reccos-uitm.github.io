@@ -1,0 +1,10 @@
+{%- comment -%} A drawn stand-in for the volume cover. include.ed = the edition; include.small for thumbnails. {%- endcomment -%}
+<span class="cover{% if include.small %} small{% endif %}" aria-hidden="true">
+  <svg viewBox="0 0 100 141" fill="none" stroke="currentColor" stroke-width="1" focusable="false"><polygon points="20,2 34,10 34,26 20,34 6,26 6,10"/><polygon points="48,2 62,10 62,26 48,34 34,26 34,10"/><polygon points="34,26 48,34 48,50 34,58 20,50 20,34"/><polygon points="48,10 56,14.5 56,21.5 48,26 40,21.5 40,14.5"/><polyline points="0,96 18,96 26,88 40,88"/><circle cx="40" cy="88" r="1.6" fill="currentColor"/><polygon points="80,108 94,116 94,132 80,140 66,132 66,116"/><polygon points="66,124 80,132 80,148 66,156 52,148 52,132"/></svg>
+  {%- if include.small %}
+  <span class="ct">Proceedings<b>ReCCoS {{ include.ed.year }}</b></span>
+  {%- else %}
+  <span class="ct">Proceedings of the<b>{{ include.ed.title }}</b></span>
+  <span class="cd">{{ include.ed.proceedings.date | date: "%-d %B %Y" | upcase }} | ARAU, PERLIS</span>
+  {%- endif %}
+</span>

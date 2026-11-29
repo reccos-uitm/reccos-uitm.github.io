@@ -1,0 +1,57 @@
+{%- comment -%}
+  Citation box for a paper page: APA 7, BibTeX and RIS, written at build time.
+  APA author and title forms come from apa_authors and apa_title in the paper's file.
+{%- endcomment -%}
+{%- assign cv = ed.proceedings -%}
+{%- assign lb = "{" -%}{%- assign rb = "}" -%}
+{%- assign url = page.url | absolute_url -%}
+{%- assign year = cv.date | date: "%Y" -%}
+{%- assign p1 = page.pages[0] -%}{%- assign p2 = page.pages[1] -%}
+{%- capture apa -%}
+{{ page.apa_authors }} ({{ year }}). {{ page.apa_title }}. In {{ cv.title }} (pp. {{ p1 }}–{{ p2 }}). {{ cv.publisher }}. {% if page.doi %}https://doi.org/{{ page.doi }}{% else %}{{ url }}{% endif %}
+{%- endcapture -%}
+{%- capture bib -%}
+@inproceedings{{ lb }}{{ page.paper_id }},
+  author    = {{ lb }}{% for a in page.authors %}{{ lb }}{{ a }}{{ rb }}{% unless forloop.last %} and {% endunless %}{% endfor %}{{ rb }},
+  title     = {{ lb }}{{ lb }}{{ page.title | replace: "&", "\&" }}{{ rb }}{{ rb }},
+  booktitle = {{ lb }}{{ cv.title }}{{ rb }},
+  year      = {{ lb }}{{ year }}{{ rb }},
+  pages     = {{ lb }}{{ p1 }}--{{ p2 }}{{ rb }},
+  publisher = {{ lb }}{{ cv.publisher }}{{ rb }},
+  address   = {{ lb }}{{ cv.place }}{{ rb }},
+  isbn      = {{ lb }}{{ cv.isbn }}{{ rb }},{% if page.doi %}
+  doi       = {{ lb }}{{ page.doi }}{{ rb }},{% endif %}
+  url       = {{ lb }}{{ url }}{{ rb }}
+{{ rb }}
+{%- endcapture -%}
+{%- capture ris -%}
+TY  - CPAPER
+{% for a in page.authors %}AU  - {{ a }}
+{% endfor %}TI  - {{ page.title }}
+T2  - {{ cv.title }}
+PY  - {{ year }}
+DA  - {{ cv.date | date: "%Y/%m/%d" }}
+SP  - {{ p1 }}
+EP  - {{ p2 }}
+SN  - {{ cv.isbn }}
+PB  - {{ cv.publisher }}
+CY  - {{ cv.place }}
+{% for k in page.keywords %}KW  - {{ k }}
+{% endfor %}{% if page.doi %}DO  - {{ page.doi }}
+{% endif %}UR  - {{ url }}
+ER  -
+{%- endcapture -%}
+<section class="cite" aria-labelledby="cite-h">
+  <div class="cite-bar">
+    <h2 class="label" id="cite-h" data-ms="{{ t.cite.ms }}">{{ t.cite.en }}</h2>
+    <div class="fmts" role="group" aria-label="Citation format">
+      <button type="button" data-fmt="apa" aria-pressed="true">APA 7</button><button type="button" data-fmt="bibtex" aria-pressed="false">BibTeX</button><button type="button" data-fmt="ris" aria-pressed="false">RIS</button>
+    </div>
+    <span class="status" aria-live="polite" data-t-copied="{{ t.copied.en }}" data-ms-copied="{{ t.copied.ms }}" data-t-select="{{ t.select_copy.en }}" data-ms-select="{{ t.select_copy.ms }}"></span>
+    <button type="button" class="copy" data-ms="{{ t.copy.ms }}">{{ t.copy.en }}</button>
+  </div>
+  <pre data-fmt="apa">{{ apa | escape }}</pre>
+  <pre data-fmt="bibtex" hidden>{{ bib | escape }}</pre>
+  <pre data-fmt="ris" hidden>{{ ris | escape }}</pre>
+  <p class="cite-note" data-ms="{{ t.cite_note.ms }}">{{ t.cite_note.en }}</p>
+</section>

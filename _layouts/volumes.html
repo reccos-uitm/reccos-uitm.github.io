@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n -%}
+{%- if lang == "ms" -%}{%- assign L = "/ms" -%}{%- else -%}{%- assign L = "" -%}{%- endif -%}
+{% include nav.html kind="volume" %}
+<main id="main" class="wrap page">
+  <h1>{{ t.proceedings[lang] }}</h1>
+  <p class="sub">{{ page.intro[lang] }}</p>
+  <ul class="volumes">
+    {%- for e in site.data.editions %}
+    {%- if e.proceedings %}
+    {%- assign np = site.papers | where: "edition", e.id | size %}
+    <li><a class="vcard" href="{{ L }}/{{ e.id }}/proceedings/">{% include cover.html ed=e %}<span class="vtext"><b lang="en">{{ e.proceedings.title }}</b><span>ReCCoS {{ e.version }} · {{ e.proceedings.date_text[lang] }}</span><span>{{ t.n_papers[lang] | replace: "%d", np }} · ISBN {{ e.proceedings.isbn }}</span></span></a></li>
+    {%- elsif e.status == "upcoming" %}
+    <li class="vnext"><b>ReCCoS {{ e.version }} · {{ e.year }}</b><span>{{ t.volume_coming[lang] }}</span></li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</main>

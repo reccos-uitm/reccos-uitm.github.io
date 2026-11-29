@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- comment -%}
+  One page per paper, in English (the language of the papers). Labels carry a
+  data-ms twin; the EN/BM buttons swap them in place, so each paper keeps one URL.
+{%- endcomment -%}
+{%- assign lang = "en" -%}
+{%- assign t = site.data.i18n -%}
+{%- assign ed = site.data.editions | where: "id", page.edition | first -%}
+{%- assign v = ed.proceedings -%}
+{% include nav.html kind="paper" %}
+<main id="main" class="wrap page">
+  <p class="crumb"><a href="/proceedings/" data-ms-href="/ms/proceedings/" data-ms="{{ t.proceedings.ms }}">{{ t.proceedings.en }}</a><span aria-hidden="true">›</span><a href="/{{ ed.id }}/proceedings/" data-ms-href="/ms/{{ ed.id }}/proceedings/">ReCCoS {{ ed.version }}</a><span aria-hidden="true">›</span><span><span data-ms="{{ t.pp.ms }}">{{ t.pp.en }}</span> {{ page.pages[0] }}–{{ page.pages[1] }}</span></p>
+  <div class="paper">
+    <article>
+      <h1>{{ page.title }}</h1>
+      <div>
+        <p class="authors">{{ page.authors | join: ", " }}</p>
+        <p class="aff">{{ page.affiliation | default: v.affiliation }}</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="{{ page.pdf | relative_url }}">PDF · {{ page.pdf_kb }} KB</a>
+        <a class="btn ghost" href="{{ v.pdf | relative_url }}" data-ms="{{ t.full_volume.ms }}">{{ t.full_volume.en }}</a>
+      </div>
+      <section class="block-s">
+        <h2 class="label" data-ms="{{ t.abstract.ms }}">{{ t.abstract.en }}</h2>
+        <div class="abs">{{ content }}</div>
+      </section>
+      {%- if page.keywords and page.keywords.size > 0 %}
+      <section class="block-s">
+        <h2 class="label" data-ms="{{ t.keywords.ms }}">{{ t.keywords.en }}</h2>
+        <ul class="kw">{% for k in page.keywords %}<li>{{ k }}</li>{% endfor %}</ul>
+      </section>
+      {%- endif %}
+      {% include cite.html %}
+    </article>
+    <aside class="paper-side">
+      <dl class="meta box">
+        <div><dt data-ms="{{ t.published_in.ms }}">{{ t.published_in.en }}</dt><dd><a href="/{{ ed.id }}/proceedings/" data-ms-href="/ms/{{ ed.id }}/proceedings/">{{ v.title }}</a>, <span data-ms="{{ t.pp.ms }}">{{ t.pp.en }}</span> {{ page.pages[0] }}–{{ page.pages[1] }}</dd></div>
+        <div><dt data-ms="{{ t.date.ms }}">{{ t.date.en }}</dt><dd data-ms="{{ v.date_text.ms }}">{{ v.date_text.en }}</dd></div>
+        <div><dt>ISBN</dt><dd class="mono">{{ v.isbn }}</dd></div>
+        {%- if page.doi %}<div><dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd></div>{% endif %}
+        {%- if page.track %}<div><dt data-ms="{{ t.track.ms }}">{{ t.track.en }}</dt><dd>{{ page.track }}</dd></div>{% endif %}
+        <div><dt data-ms="{{ t.licence.ms }}">{{ t.licence.en }}</dt><dd><a href="{{ v.licence_url }}" rel="license">{{ v.licence }}</a></dd></div>
+        <div><dt data-ms="{{ t.paper_id.ms }}">{{ t.paper_id.en }}</dt><dd class="mono">{{ page.paper_id }}</dd></div>
+      </dl>
+      <nav class="prevnext" aria-label="{{ t.proceedings.en }}">
+        {%- if page.previous and page.previous.edition == page.edition %}<a class="btn ghost" href="{{ page.previous.url | relative_url }}" rel="prev">← <span data-ms="{{ t.previous.ms }}">{{ t.previous.en }}</span></a>{% endif %}
+        {%- if page.next and page.next.edition == page.edition %}<a class="btn ghost" href="{{ page.next.url | relative_url }}" rel="next"><span data-ms="{{ t.next.ms }}">{{ t.next.en }}</span> →</a>{% endif %}
+      </nav>
+    </aside>
+  </div>
+</main>

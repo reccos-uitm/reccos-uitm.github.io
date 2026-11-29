@@ -1,0 +1,57 @@
+# One entry per edition, newest first.
+# Fields written as { en: ..., ms: ... } appear in the page's language.
+# The page content of each edition (programme, committee, gallery...) is in _data/reccos<id>.yml.
+
+- id: 2
+  version: "2.0"
+  year: 2027
+  title: Research Colloquium in Computer Sciences 2027
+  date: 2027-01-14
+  start: "2027-01-14T08:00:00+08:00"     # used for the countdown
+  date_text: { en: "Thursday, 14 January 2027", ms: "Khamis, 14 Januari 2027" }
+  time: { en: "8.00 am – 5.00 pm", ms: "8.00 pagi – 5.00 petang" }
+  venue: { en: "Dewan Seri Semarak, UiTM Perlis Branch, Arau Campus", ms: "Dewan Seri Semarak, UiTM Cawangan Perlis, Kampus Arau" }
+  director: Ros Syamsul Hamid
+  status: upcoming                        # upcoming | archived
+
+- id: 1
+  version: "1.0"
+  year: 2026
+  title: Research Colloquium in Computer Sciences 2026
+  date: 2026-01-29
+  date_text: { en: "Thursday, 29 January 2026", ms: "Khamis, 29 Januari 2026" }
+  time: { en: "8.00 am – 2.00 pm", ms: "8.00 pagi – 2.00 petang" }
+  venue: { en: "Kompleks STAR, UiTM Perlis Branch, Arau Campus", ms: "Kompleks STAR, UiTM Cawangan Perlis, Kampus Arau" }
+  director: Nurul Hidayah Ahmad Zukri
+  status: archived
+  hero: /assets/img/1/gallery/reccos1-03.webp
+  proceedings:
+    title: Proceedings of the Research Colloquium in Computer Sciences 2026
+    date: 2026-01-29
+    date_text: { en: "29 January 2026", ms: "29 Januari 2026" }
+    place: Arau, Perlis, Malaysia
+    isbn: 978-629-92550-0-0
+    publisher: Fakulti Sains Komputer dan Matematik, Universiti Teknologi MARA Cawangan Perlis
+    affiliation: Faculty of Computer and Mathematical Sciences, Universiti Teknologi MARA Perlis Branch, Arau Campus
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    pdf: /assets/pdf/1/reccos-2026-proceedings.pdf
+    pdf_mb: "1.9"
+    page_count: 164
+    editors:
+      - Mohammad Hafiz Ismail
+      - Dr. Khairul Anwar Sedek
+      - Dr. Nurtihah Mohamed Noor
+      - Nurul Hidayah Ahmad Zukri
+      - Nur Khairani Kamarudin
+    blurb:
+      en: "Two-page papers by final-year students of Information Technology, Data Communication & Networking and Netcentric Computing, written with their supervisors."
+      ms: "Kertas dua halaman oleh pelajar tahun akhir Teknologi Maklumat, Komunikasi Data & Rangkaian dan Pengkomputeran Netcentric, bersama penyelia mereka."
+    preface: |
+      The Research Colloquium in Computer Sciences serves as a platform for final-year Bachelor of Computer Science students to exhibit their projects and research in three key fields: Information Technology (IT), Data Communication & Networking, and Netcentric Computing. This proceedings book compiles their work, reflecting their technical proficiency, problem-solving capabilities, and innovative thinking.
+
+      This colloquium not only provides an avenue for students to share their work but also fosters collaboration, critical thinking, and innovation within the computing community. We hope that this compilation serves as an inspiration for future students and researchers, encouraging continuous learning and advancement in the field of computer science.
+
+      We extend our appreciation to all contributors, including students, academic advisors, and examiners, for their efforts in making this event a success. Their commitment to excellence is evident in the quality of work presented in these proceedings.
+
+      *Editors, Research Colloquium in Computer Sciences 2026, Universiti Teknologi MARA, Cawangan Perlis, 29 January 2026*

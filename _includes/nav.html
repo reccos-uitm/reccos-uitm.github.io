@@ -1,0 +1,39 @@
+{%- comment -%}
+  Top bar. include.kind is "edition", "volume" or "paper".
+  Expects lang, t, ed (and c on edition pages) from the layout.
+  Paper pages exist once, in English; their EN/BM buttons switch the labels in place.
+{%- endcomment -%}
+{%- if lang == "ms" -%}
+  {%- assign L = "/ms" -%}{%- assign en_url = page.url | remove_first: "/ms" -%}{%- assign ms_url = page.url -%}
+{%- else -%}
+  {%- assign L = "" -%}{%- assign en_url = page.url -%}{%- assign ms_url = page.url | prepend: "/ms" -%}
+{%- endif -%}
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="logo" href="{{ L }}/{{ site.current_edition }}/"{% if include.kind == "paper" %} data-ms-href="/ms/{{ site.current_edition }}/"{% endif %}>{% include logo.svg %}<span>ReCCoS{% if include.kind == "edition" %} {{ ed.version }}{% endif %}</span></a>
+    <nav class="links" aria-label="ReCCoS">
+    {%- if include.kind == "edition" %}
+      <a href="#info">{{ t.info[lang] }}</a>
+      {%- if c.programme %}<a href="#programme">{{ t.programme[lang] }}</a>{% endif %}
+      {%- if c.tracks %}<a href="#tracks">{{ t.tracks[lang] }}</a>{% endif %}
+      {%- if c.committee %}<a href="#committee">{{ t.committee[lang] }}</a>{% endif %}
+      {%- if c.gallery or c.teaser %}<a href="#gallery">{{ t.gallery[lang] }}</a>{% endif %}
+      {%- if c.winners or c.winners_note %}<a href="#winners">{{ t.winners[lang] }}</a>{% endif %}
+      <a href="{% if ed.proceedings %}{{ L }}/{{ ed.id }}/proceedings/{% else %}#proceedings{% endif %}">{{ t.proceedings[lang] }}</a>
+    {%- elsif include.kind == "paper" %}
+      <a href="/{{ site.current_edition }}/" data-ms-href="/ms/{{ site.current_edition }}/" data-ms="{{ t.editions.ms }}">{{ t.editions.en }}</a>
+      <a href="/proceedings/" data-ms-href="/ms/proceedings/" data-ms="{{ t.proceedings.ms }}" aria-current="true">{{ t.proceedings.en }}</a>
+    {%- else %}
+      <a href="{{ L }}/{{ site.current_edition }}/">{{ t.editions[lang] }}</a>
+      <a href="{{ L }}/proceedings/" aria-current="true">{{ t.proceedings[lang] }}</a>
+    {%- endif %}
+    </nav>
+    <div class="lang" role="group" aria-label="{{ t.language[lang] }}">
+    {%- if include.kind == "paper" -%}
+      <button type="button" data-uilang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-uilang="ms" lang="ms" aria-pressed="false">BM</button>
+    {%- else -%}
+      <a href="{{ en_url }}" hreflang="en" lang="en" data-setlang="en"{% if lang == "en" %} aria-current="true"{% endif %}>EN</a><a href="{{ ms_url }}" hreflang="ms" lang="ms" data-setlang="ms"{% if lang == "ms" %} aria-current="true"{% endif %}>BM</a>
+    {%- endif -%}
+    </div>
+  </div>
+</header>

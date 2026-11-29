@@ -1,0 +1,30 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReCCoS · Research Colloquium in Computer Sciences</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{{ site.url }}/{{ site.current_edition }}/">
+<script>
+  // Open the current edition in the reader's language: their earlier choice on this
+  // site first, then the browser's language (Malay or Indonesian -> Bahasa Melayu).
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem("reccos-lang"); } catch (e) {}
+    if (l !== "en" && l !== "ms") {
+      var langs = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
+      l = /(^|,)(ms|id)(-|,|$)/.test(langs) ? "ms" : "en";
+    }
+    location.replace((l === "ms" ? "/ms" : "") + "/{{ site.current_edition }}/" + location.hash);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=/{{ site.current_edition }}/">
+</head>
+<body>
+<p><a href="/{{ site.current_edition }}/">ReCCoS (English)</a> · <a href="/ms/{{ site.current_edition }}/">ReCCoS (Bahasa Melayu)</a></p>
+</body>
+</html>
