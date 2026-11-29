@@ -3,9 +3,9 @@
 
 stats:
   - { n: "144", label: { en: "FSKM students", ms: "pelajar FSKM" } }
-  - { n: "6", label: { en: "groups in 3 programmes", ms: "kumpulan, 3 program" } }
-  - { n: "70", label: { en: "POLIMAS delegates", ms: "delegasi POLIMAS" } }
-  - { n: "234", label: { en: "expected attendance", ms: "jumlah kehadiran" } }
+  - { n: "6", label: { en: "student groups", ms: "kumpulan pelajar" } }
+  - { n: "3", label: { en: "programmes", ms: "program" } }
+  - { n: "20", label: { en: "committee members", ms: "ahli jawatankuasa" } }
 
 # Buttons under the date. localized: true adds /ms in front of the path on Malay pages.
 actions:
@@ -30,7 +30,7 @@ programme:
   - time: { en: "8.00 – 8.30 am", ms: "8.00 – 8.30 pagi" }
     item: { en: "Registration and exhibition set-up", ms: "Pendaftaran peserta dan penyediaan ruang pameran" }
   - time: { en: "8.30 – 9.00 am", ms: "8.30 – 9.00 pagi" }
-    item: { en: "Arrival of the POLIMAS delegation, committee, evaluators and guests", ms: "Ketibaan delegasi POLIMAS, AJK, panel penilai dan tetamu jemputan" }
+    item: { en: "Arrival of the committee, evaluators and guests", ms: "Ketibaan AJK, panel penilai dan tetamu jemputan" }
   - time: { en: "9.00 – 9.30 am", ms: "9.00 – 9.30 pagi" }
     item: { en: "Opening ceremony", ms: "Majlis Perasmian Pembukaan" }
     detail: { en: "Welcome by the ReCCoS 2.0 Director · Opening address by the Rector of UiTM Perlis Branch", ms: "Ucapan aluan Pengarah ReCCoS 2.0 · Ucapan perasmian Rektor UiTM Cawangan Perlis" }
@@ -44,7 +44,7 @@ programme:
     item: { en: "Lunch and Zohor prayers", ms: "Rehat, makan tengah hari dan solat Zohor" }
   - time: { en: "2.30 – 4.00 pm", ms: "2.30 – 4.00 petang" }
     item: { en: "Project and poster presentations (session 2)", ms: "Persembahan projek dan pembentangan poster (Sesi 2)" }
-    detail: { en: "Evaluation by internal and external panels · Session with POLIMAS students and lecturers", ms: "Penilaian oleh panel penilai dalaman dan luar · Sesi interaksi bersama pelajar dan pensyarah POLIMAS" }
+    detail: { en: "Evaluation by internal and external panels", ms: "Penilaian oleh panel penilai dalaman dan luar" }
   - time: { en: "4.00 – 5.00 pm", ms: "4.00 – 5.00 petang" }
     item: { en: "Closing ceremony", ms: "Majlis Perasmian Penutup" }
     detail: { en: "Closing address by the Deputy Rector (Academic Affairs) · ReCCoS 2.0 montage · Prize presentation · Photographs", ms: "Ucapan penutup Timbalan Rektor HEA · Tayangan montaj ReCCoS 2.0 · Majlis penyampaian hadiah · Sesi fotografi" }
