@@ -13,6 +13,7 @@
   venue: { en: "Dewan Seri Semarak, UiTM Perlis Branch, Arau Campus", ms: "Dewan Seri Semarak, UiTM Cawangan Perlis, Kampus Arau" }
   director: Ros Syamsul Hamid
   status: upcoming                        # upcoming | archived
+  share_image: /assets/img/2/share.png    # picture in WhatsApp/Facebook link previews (tools/make_share_image.py)
 
 - id: 1
   version: "1.0"

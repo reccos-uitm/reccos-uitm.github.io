@@ -9,6 +9,16 @@ sitemap: false
 <title>ReCCoS · Research Colloquium in Computer Sciences</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="{{ site.url }}/{{ site.current_edition }}/">
+{%- assign cur = site.data.editions | where: "id", site.current_edition | first %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ReCCoS">
+<meta property="og:title" content="ReCCoS {{ cur.version }}: {{ cur.title }}">
+<meta property="og:description" content="{{ site.description | strip_newlines | escape }}">
+<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:image" content="{{ cur.share_image | default: site.og_image | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   // Open the current edition in the reader's language: their earlier choice on this
   // site first, then the browser's language (Malay or Indonesian -> Bahasa Melayu).

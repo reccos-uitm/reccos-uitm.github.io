@@ -58,6 +58,11 @@ Fill in `winners:` in `_data/reccos2.yml` using the format shown in that file, t
 6. Open a pull request; a second editor reviews and merges.
 7. Record the paper URLs in PRIME.
 
+### Change the picture shown when a link is shared
+WhatsApp, Facebook and Telegram show `share_image` from the edition's entry in `_data/editions.yml` (archived editions without one show their `hero` photo). To make a new card:
+`python tools/make_share_image.py --version 3.0 --title "Research Colloquium in Computer Sciences 2028" --date "DD.MM.2028" --venue "VENUE" --out assets/img/3/share.png`
+Apps keep old previews for a while; Facebook's Sharing Debugger (developers.facebook.com/tools/debug) can refresh them.
+
 ### Start a new edition (e.g. ReCCoS 3.0)
 1. Add an entry at the top of `_data/editions.yml` with `status: upcoming`.
 2. Create `_data/reccos3.yml` (copy `reccos2.yml` and edit).
