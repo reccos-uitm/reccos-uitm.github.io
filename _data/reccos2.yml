@@ -28,26 +28,22 @@ tracks:
 
 programme:
   - time: { en: "8.00 – 8.30 am", ms: "8.00 – 8.30 pagi" }
-    item: { en: "Registration and exhibition set-up", ms: "Pendaftaran peserta dan penyediaan ruang pameran" }
-  - time: { en: "8.30 – 9.00 am", ms: "8.30 – 9.00 pagi" }
-    item: { en: "Arrival of the committee, evaluators and guests", ms: "Ketibaan AJK, panel penilai dan tetamu jemputan" }
-  - time: { en: "9.00 – 9.30 am", ms: "9.00 – 9.30 pagi" }
-    item: { en: "Opening ceremony", ms: "Majlis Perasmian Pembukaan" }
-    detail: { en: "Welcome by the ReCCoS 2.0 Director · Opening address by the Rector of UiTM Perlis Branch", ms: "Ucapan aluan Pengarah ReCCoS 2.0 · Ucapan perasmian Rektor UiTM Cawangan Perlis" }
-  - time: { en: "9.30 – 10.30 am", ms: "9.30 – 10.30 pagi" }
-    item: { en: "Special lecture", ms: "Ceramah Khas / Wacana Ilmu" }
-  - time: { en: "10.30 – 11.00 am", ms: "10.30 – 11.00 pagi" }
-    item: { en: "Morning tea and guests' tour of the exhibition", ms: "Kudapan pagi dan lawatan tetamu ke ruang pameran" }
-  - time: { en: "11.00 am – 1.00 pm", ms: "11.00 pagi – 1.00 petang" }
-    item: { en: "Project and poster presentations (session 1)", ms: "Persembahan projek dan pembentangan poster (Sesi 1)" }
-  - time: { en: "1.00 – 2.30 pm", ms: "1.00 – 2.30 petang" }
-    item: { en: "Lunch and Zohor prayers", ms: "Rehat, makan tengah hari dan solat Zohor" }
-  - time: { en: "2.30 – 4.00 pm", ms: "2.30 – 4.00 petang" }
-    item: { en: "Project and poster presentations (session 2)", ms: "Persembahan projek dan pembentangan poster (Sesi 2)" }
-    detail: { en: "Evaluation by internal and external panels", ms: "Penilaian oleh panel penilai dalaman dan luar" }
-  - time: { en: "4.00 – 5.00 pm", ms: "4.00 – 5.00 petang" }
+    item: { en: "Registration", ms: "Pendaftaran" }
+  - time: { en: "8.30 am – 12.00 noon", ms: "8.30 pagi – 12.00 tengah hari" }
+    item: { en: "Project and poster presentations", ms: "Persembahan projek dan pembentangan poster" }
+  - time: { en: "12.00 noon – 2.00 pm", ms: "12.00 tengah hari – 2.00 petang" }
+    item: { en: "Break and prayers", ms: "Rehat dan solat" }
+  - time: { en: "2.15 – 2.30 pm", ms: "2.15 – 2.30 petang" }
     item: { en: "Closing ceremony", ms: "Majlis Perasmian Penutup" }
-    detail: { en: "Closing address by the Deputy Rector (Academic Affairs) · ReCCoS 2.0 montage · Prize presentation · Photographs", ms: "Ucapan penutup Timbalan Rektor HEA · Tayangan montaj ReCCoS 2.0 · Majlis penyampaian hadiah · Sesi fotografi" }
+    detail: { en: "Address by the ReCCoS 2.0 Director", ms: "Ucapan Pengarah ReCCoS 2.0" }
+  - time: { en: "2.30 – 3.00 pm", ms: "2.30 – 3.00 petang" }
+    item: { en: "Official address by the Rector of UiTM Perlis Branch", ms: "Ucapan perasmian Rektor UiTM Cawangan Perlis" }
+    detail: { en: "ReCCoS 2.0 montage", ms: "Tayangan montaj ReCCoS 2.0" }
+  - time: { en: "3.00 – 4.00 pm", ms: "3.00 – 4.00 petang" }
+    item: { en: "Alumni / industry talk", ms: "Alumni / Industry Talk" }
+  - time: { en: "4.00 – 5.00 pm", ms: "4.00 – 5.00 petang" }
+    item: { en: "Prize presentation", ms: "Majlis Penyampaian Hadiah" }
+    detail: { en: "Bronze, Silver and Gold award recipients announced for all four categories · Platinum awards presented for all four categories", ms: "Paparan senarai penerima Anugerah Bronze, Silver dan Gold bagi keempat-empat kategori · Penyampaian Anugerah Platinum bagi keempat-empat kategori" }
 
 # Source: JAWATANKUASA.docx (ReCCoS 2.0), 29 November 2026. The head of each unit is listed first.
 committee:
@@ -101,4 +97,4 @@ album:
 # Before the proceedings are out, write the project title. Once papers have IDs,
 # replace title with paper: rc2-0NN and the title and link come from the paper.
 winners:
-winners_note: { en: "Results for the Project and Poster categories in each programme are announced at the closing ceremony on 14 January 2027.", ms: "Keputusan Kategori Projek dan Kategori Poster bagi setiap program diumumkan semasa Majlis Penutup, 14 Januari 2027." }
+winners_note: { en: "Bronze, Silver, Gold and Platinum award recipients for all four categories are announced at the prize presentation, 4.00 – 5.00 pm on 14 January 2027.", ms: "Penerima Anugerah Bronze, Silver, Gold dan Platinum bagi keempat-empat kategori diumumkan semasa Majlis Penyampaian Hadiah, 4.00 – 5.00 petang, 14 Januari 2027." }
