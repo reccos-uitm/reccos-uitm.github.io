@@ -53,6 +53,7 @@ Fill in `winners:` in `_data/reccos2.yml` using the format shown in that file, t
 2. Run: `python tools/split_proceedings.py "VOLUME.pdf" --edition 2 --out .`
    It writes one PDF and one `.md` file per paper. Needs `pip install pdfplumber pypdfium2`.
 3. Check each file in `_papers/2/`: title, author order, `apa_authors`, `apa_title`, and fill in `track`.
+   Then run `python tools/set_pdf_metadata.py --edition 2` (needs `pip install pypdf`) so each PDF carries its title, authors and keywords for Google Scholar. Add the volume title for edition 2 at the top of that script first.
 4. Copy the full volume PDF to `assets/pdf/2/` and add a `proceedings:` block to edition 2 in `_data/editions.yml` (copy edition 1's and change the values).
 5. Create `2/proceedings/index.md` and `ms/2/proceedings/index.md` (copy the ones in `1/`).
 6. Open a pull request; a second editor reviews and merges.
