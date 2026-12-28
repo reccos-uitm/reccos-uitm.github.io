@@ -61,7 +61,7 @@ Fill in `winners:` in `_data/reccos2.yml` using the format shown in that file, t
 
 ### Change the picture shown when a link is shared
 WhatsApp, Facebook and Telegram show `share_image` from the edition's entry in `_data/editions.yml` (archived editions without one show their `hero` photo). To make a new card:
-`python tools/make_share_image.py --version 3.0 --title "Research Colloquium in Computer Sciences 2028" --date "DD.MM.2028" --venue "VENUE" --out assets/img/3/share.png`
+`python tools/make_share_image.py --logo assets/img/reccos3-logo.png --date "DD.MM.2028" --venue "VENUE" --out assets/img/3/share.png` (the logo must have a transparent background). Give a new card a new file name so apps do not show their cached copy.
 Apps keep old previews for a while; Facebook's Sharing Debugger (developers.facebook.com/tools/debug) can refresh them.
 
 ### Start a new edition (e.g. ReCCoS 3.0)

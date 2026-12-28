@@ -14,7 +14,7 @@
   director: Ros Syamsul Hamid
   status: upcoming                        # upcoming | archived
   logo: /assets/img/reccos2-logo.webp    # edition logo shown in the banner
-  share_image: /assets/img/2/share.png    # picture in WhatsApp/Facebook link previews (tools/make_share_image.py)
+  share_image: /assets/img/2/share-logo.png    # picture in WhatsApp/Facebook link previews (tools/make_share_image.py)
 
 - id: 1
   version: "1.0"

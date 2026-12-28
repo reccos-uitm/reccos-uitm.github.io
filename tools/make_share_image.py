@@ -1,24 +1,25 @@
 """Make the 1200 x 630 picture shown when a ReCCoS link is shared (WhatsApp, Facebook, Telegram).
 
+The card shows the edition's logo on a light background, with the date and venue below.
+
 Usage (from the repository root):
-    python tools/make_share_image.py --version 2.0 \
-        --title "Research Colloquium in Computer Sciences 2027" \
+    python tools/make_share_image.py --logo assets/img/reccos2-logo.png \
         --date "14.01.2027" --venue "Dewan Seri Semarak, UiTM Cawangan Perlis" \
         --out assets/img/2/share.png
 
 Then set share_image: /assets/img/2/share.png for that edition in _data/editions.yml.
-Leave out --version for a general ReCCoS card. Uses Segoe UI on Windows; pass
---font-dir to use another folder containing a regular and a bold .ttf.
+For the general card use --logo assets/img/reccos-logo.png --subtitle "Research Colloquium
+in Computer Sciences". Uses Segoe UI on Windows; --font-dir points to another font folder.
 
 Needs: pip install pillow
 """
 import argparse, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
-S = 2                      # draw at 2x, then downscale for smooth edges
+S = 2                       # draw at 2x, then downscale for smooth edges
 W, H = 1200, 630
-NAVY, NAVY2 = (19, 26, 90), (30, 40, 120)
-GLOW, ONNAVY, SOFT, WHITE = (143, 211, 255), (201, 211, 255), (230, 236, 255), (255, 255, 255)
+PURPLE, NAVY, GOLD = (72, 35, 122), (27, 38, 84), (168, 116, 27)
+MUTED, LINE = (89, 98, 127), (226, 221, 240)
 
 
 def font(dirpath, names, size):
@@ -29,108 +30,66 @@ def font(dirpath, names, size):
     return ImageFont.load_default(size * S)
 
 
-def hexagon(cx, cy, r):
-    return [(cx, cy - r), (cx + .866 * r, cy - .5 * r), (cx + .866 * r, cy + .5 * r),
-            (cx, cy + r), (cx - .866 * r, cy + .5 * r), (cx - .866 * r, cy - .5 * r)]
-
-
-def wrap(draw, text, fnt, width):
-    lines, cur = [], ""
-    for w in text.split():
-        trial = (cur + " " + w).strip()
-        if draw.textlength(trial, font=fnt) <= width * S or not cur:
-            cur = trial
-        else:
-            lines.append(cur); cur = w
-    return lines + [cur]
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", default="")
-    ap.add_argument("--title", default="Research Colloquium in Computer Sciences")
+    ap.add_argument("--logo", required=True, help="logo with a transparent background")
+    ap.add_argument("--subtitle", default="", help="line under the logo, if the logo has none")
     ap.add_argument("--date", default="")
     ap.add_argument("--venue", default="")
-    ap.add_argument("--eyebrow", default="FSKM · UiTM CAWANGAN PERLIS")
+    ap.add_argument("--eyebrow", default="FAKULTI SAINS KOMPUTER DAN MATEMATIK · UiTM CAWANGAN PERLIS")
     ap.add_argument("--url", default="reccos-uitm.github.io")
+    ap.add_argument("--logo-width", type=int, default=760)
     ap.add_argument("--font-dir", default="C:/Windows/Fonts")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-
     reg = ["segoeui.ttf", "DejaVuSans.ttf"]
     semi = ["seguisb.ttf", "segoeuib.ttf", "DejaVuSans-Bold.ttf"]
-    bold = ["segoeuib.ttf", "DejaVuSans-Bold.ttf"]
 
-    img = Image.new("RGB", (W * S, H * S), NAVY)
-    px = img.load()
-    for y in range(H * S):                      # soft diagonal gradient
-        for x in range(0, W * S, 4):
-            t = min(1, max(0, (x / (W * S)) * .55 + (y / (H * S)) * .45))
-            c = tuple(int(NAVY[i] + (NAVY2[i] - NAVY[i]) * t) for i in range(3))
-            for dx in range(4):
-                if x + dx < W * S:
-                    px[x + dx, y] = c
-
-    # Hexagon and circuit motif from the site header, on both sides. Everything that matters
-    # stays inside the centre 630 x 630 square, because WhatsApp crops previews to a square.
-    art = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(art)
-    k = 2.5 * S
-    line = (*GLOW, 60)
-    for ox, oy, flip in [(930 * S, -40 * S, False), (270 * S, 250 * S, True)]:
-        def P(x, y):
-            return (ox - x * k if flip else ox + x * k - 200 * S, oy + y * k)
-        for cx, cy, r in [(80, 60, 40), (149.3, 60, 40), (149.3, 60, 24), (114.6, 120, 40)]:
-            d.polygon([P(x, y) for x, y in hexagon(cx, cy, r)], outline=line, width=3 * S)
-        d.line([P(0, 150), P(40, 150), P(58, 132), P(80, 132)], fill=line, width=3 * S)
-        for x, y in [(80, 132), (80, 60)]:
-            px_, py_ = P(x, y); rr = 5 * k / 2
-            d.ellipse([px_ - rr, py_ - rr, px_ + rr, py_ + rr], fill=(*GLOW, 100))
-    img.paste(art, (0, 0), art)
-
+    # light background: white fading to a soft lavender, with thin circuit traces in the corners
+    img = Image.new("RGB", (W * S, H * S), (255, 255, 255))
     d = ImageDraw.Draw(img)
+    for y in range(H * S):
+        t = y / (H * S)
+        d.line([(0, y), (W * S, y)], fill=(int(255 - 10 * t), int(255 - 12 * t), int(255 - 3 * t)))
+    tr = (220, 210, 238)
+    for sx, sy, fx, fy in [(0, 0, 1, 1), (W * S, H * S, -1, -1)]:
+        for k, off in enumerate((40, 70, 100)):
+            o = off * S
+            pts = [(sx + fx * 0, sy + fy * o), (sx + fx * (150 + 30 * k) * S, sy + fy * o),
+                   (sx + fx * (190 + 30 * k) * S, sy + fy * (o + 40 * S)), (sx + fx * (300 + 30 * k) * S, sy + fy * (o + 40 * S))]
+            d.line(pts, fill=tr, width=3 * S)
+            ex, ey = pts[-1]
+            d.ellipse([ex - 7 * S, ey - 7 * S, ex + 7 * S, ey + 7 * S], outline=tr, width=3 * S)
+
     mid = W * S / 2
-    # logo mark + name, centred as one group
-    fl = font(a.font_dir, semi, 30)
-    gw = 52 * S + 14 * S + d.textlength("ReCCoS", font=fl)
-    gx = mid - gw / 2
-    cx, cy, r = gx + 26 * S, 70 * S, 24 * S
-    d.polygon(hexagon(cx, cy, r), outline=GLOW, width=4 * S)
-    d.ellipse([cx - 8 * S, cy - 8 * S, cx + 8 * S, cy + 8 * S], fill=GLOW)
-    d.text((gx + 66 * S, 70 * S), "ReCCoS", font=fl, fill=WHITE, anchor="lm")
+    y = 70 * S
+    d.text((mid, y), a.eyebrow, font=font(a.font_dir, semi, 20), fill=MUTED, anchor="ma")
+    y += 52 * S
 
-    y = 150 * S
-    d.text((mid, y), a.eyebrow, font=font(a.font_dir, semi, 22), fill=ONNAVY, anchor="ma")
-    y += 40 * S
+    logo = Image.open(a.logo).convert("RGBA")
+    logo = logo.crop(logo.getchannel("A").getbbox())
+    lw = a.logo_width * S
+    lh = round(logo.height * lw / logo.width)
+    logo = logo.resize((lw, lh), Image.LANCZOS)
+    img.paste(logo, (int(mid - lw / 2), y), logo)
+    y += lh + 26 * S
 
-    big = font(a.font_dir, bold, 100)
-    word = "ReCCoS " if a.version else "ReCCoS"
-    bw = d.textlength(word, font=big) + (d.textlength(a.version, font=big) if a.version else 0)
-    bx = mid - bw / 2
-    d.text((bx, y), word, font=big, fill=WHITE, anchor="la")
-    if a.version:
-        d.text((bx + d.textlength(word, font=big), y), a.version, font=big, fill=GLOW, anchor="la")
-    y += 130 * S
+    if a.subtitle:
+        d.text((mid, y), a.subtitle.upper(), font=font(a.font_dir, reg, 30), fill=NAVY, anchor="ma")
+        y += 56 * S
 
-    ft = font(a.font_dir, reg, 36)
-    for ln in wrap(d, a.title, ft, 600):
-        d.text((mid, y), ln, font=ft, fill=SOFT, anchor="ma")
-        y += 46 * S
-
-    info = [s for s in (a.date, a.venue) if s]
+    info = "  ·  ".join(s for s in (a.date, a.venue) if s)
     if info:
-        y += 22 * S
-        fi = font(a.font_dir, semi, 24)
-        lines = info if len(info) == 1 or d.textlength("  ·  ".join(info), font=fi) > 560 * S else ["  ·  ".join(info)]
-        pad, lh = 24 * S, 34 * S
-        tw = max(d.textlength(l, font=fi) for l in lines)
-        hgt = lh * len(lines) + 20 * S
+        y += 14 * S
+        fi = font(a.font_dir, semi, 28)
+        tw = d.textlength(info, font=fi)
+        pad, hgt = 30 * S, 62 * S
         x1 = mid - (tw + pad * 2) / 2
-        d.rounded_rectangle([x1, y, x1 + tw + pad * 2, y + hgt], radius=min(hgt // 2, 28 * S), fill=WHITE)
-        for i, l in enumerate(lines):
-            d.text((mid, y + 10 * S + lh * i + lh / 2), l, font=fi, fill=NAVY, anchor="mm")
+        d.rounded_rectangle([x1, y, x1 + tw + pad * 2, y + hgt], radius=hgt // 2, fill=PURPLE)
+        d.text((mid, y + hgt / 2), info, font=fi, fill=(255, 255, 255), anchor="mm")
 
-    d.text((mid, (H - 34) * S), a.url, font=font(a.font_dir, reg, 22), fill=ONNAVY, anchor="ms")
+    d.line([(mid - 40 * S, (H - 62) * S), (mid + 40 * S, (H - 62) * S)], fill=GOLD, width=3 * S)
+    d.text((mid, (H - 28) * S), a.url, font=font(a.font_dir, reg, 22), fill=MUTED, anchor="ms")
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     img.resize((W, H), Image.LANCZOS).save(a.out, optimize=True)

@@ -17,7 +17,7 @@ timezone: Asia/Kuala_Lumpur
 current_edition: 2
 
 # Link-preview picture for pages without their own (see share_image in _data/editions.yml).
-og_image: /assets/img/share.png
+og_image: /assets/img/share-logo.png
 
 collections:
   papers:
