@@ -48,7 +48,7 @@ layout: default
     <h2>{{ t.tracks[lang] }}</h2>
     <div class="tracks">
       {%- for tr in c.tracks %}
-      <div class="track"><span class="code">{{ tr.code }}</span><h3>{{ tr.name[lang] }}</h3>{% if tr.groups %}<p>{{ tr.groups | join: " · " }}</p>{% endif %}{% if tr.students %}<span class="n">{{ tr.students }} {{ t.students[lang] }}</span>{% endif %}</div>
+      <div class="track"><span class="code">{{ tr.code }}</span><h3>{{ tr.name[lang] }}</h3>{% if tr.programme %}<p>{{ tr.programme[lang] }}</p>{% endif %}{% if tr.groups %}<p>{{ tr.groups | join: " · " }}</p>{% endif %}{% if tr.students %}<span class="n">{{ tr.students }} {{ t.students[lang] }}</span>{% endif %}</div>
       {%- endfor %}
     </div>
   </div></section>

@@ -9,7 +9,11 @@ stats:
 
 tracks:
   - code: CS240
-    name: { en: "Information Technology", ms: "Teknologi Maklumat" }
+    name: { en: "Creative IT", ms: "IT Kreatif" }
+    programme: { en: "Information Technology", ms: "Teknologi Maklumat" }
+  - code: CS240
+    name: { en: "Big Data", ms: "Data Raya" }
+    programme: { en: "Information Technology", ms: "Teknologi Maklumat" }
   - code: CS251
     name: { en: "Netcentric Computing", ms: "Pengkomputeran Netcentric" }
   - code: CS255
