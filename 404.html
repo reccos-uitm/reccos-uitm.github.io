@@ -8,7 +8,7 @@ permalink: /404.html
 {%- assign t = site.data.i18n -%}
 {%- assign lang = "en" -%}
 {%- assign ed = site.data.editions | where: "id", site.current_edition | first -%}
-<header class="nav" id="top"><div class="wrap nav-in"><a class="logo" href="/{{ site.current_edition }}/">{% include logo.svg %}<span>ReCCoS</span></a></div></header>
+<header class="nav" id="top"><div class="wrap nav-in"><a class="logo" href="/{{ site.current_edition }}/"><img class="mark" src="/assets/img/reccos-logo.webp" alt="ReCCoS" width="148" height="40"></a></div></header>
 <main id="main" class="wrap page notfound">
   <div lang="en">
     <h1>{{ t.not_found_title.en }}</h1>

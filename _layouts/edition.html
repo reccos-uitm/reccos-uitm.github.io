@@ -20,7 +20,10 @@ layout: default
       {%- else %}
       <p class="eyebrow">{{ t.faculty[lang] }}</p>
       {%- endif %}
-      <h1>{{ ed.title }} <span>ReCCoS {{ ed.version }}</span></h1>
+      {%- if ed.logo %}
+      <img class="hero-logo" src="{{ ed.logo | relative_url }}" alt="ReCCoS {{ ed.version }}: Research Colloquium in Computer Sciences" width="450" height="131">
+      {%- endif %}
+      <h1>{{ ed.title }}{% unless ed.logo %} <span>ReCCoS {{ ed.version }}</span>{% endunless %}</h1>
       <p class="when"><span>{{ ed.date_text[lang] }}</span><span>{{ ed.time[lang] }}</span><span>{{ ed.venue[lang] }}</span></p>
       {%- if ed.status == "upcoming" and ed.start %}
       <p class="count" data-countdown="{{ ed.start }}" data-t-days="{{ t.days_to_go[lang] }}" data-t-tomorrow="{{ t.tomorrow[lang] }}" data-t-today="{{ t.today[lang] }}" data-t-held="{{ t.held[lang] }}" hidden><i></i><span></span></p>

@@ -3,6 +3,8 @@
    Type: Sora (headings), Inter (text), Source Serif 4 (paper titles and abstracts), JetBrains Mono (codes). */
 :root {
   --navy: #131a5a;
+  --purple: #48237a;   /* ReCCoS logo */
+  --gold: #a8741b;     /* ReCCoS logo */
   --blue: #2a40cf;
   --cyan: #1691cf;
   --glow: #8fd3ff;
@@ -49,18 +51,19 @@ p { margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* top bar */
-.nav { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); }
-.nav-in { display: flex; align-items: center; gap: 1.5rem; min-height: 3.4rem; }
-.logo { display: flex; align-items: center; gap: .5rem; color: var(--white); text-decoration: none; font: 700 1.02rem var(--f-display); white-space: nowrap; }
-.logo .mark { width: 26px; height: 26px; color: var(--glow); }
+/* top bar: white, so the full-colour ReCCoS logo reads as designed */
+.nav { background: var(--white); color: var(--ink); position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid var(--line); box-shadow: 0 1px 6px rgba(19, 26, 90, .06); }
+.nav-in { display: flex; align-items: center; gap: 1.5rem; min-height: 3.75rem; }
+.logo { display: flex; align-items: flex-start; gap: .3rem; text-decoration: none; flex: none; }
+.logo .mark { height: 36px; width: auto; display: block; }
+.logo .ver { font: 700 .9rem/1 var(--f-display); color: var(--gold); margin-top: -.1rem; }
 .links { display: flex; gap: 1.2rem; font-size: .85rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; flex: 1; min-width: 0; }
 .links::-webkit-scrollbar { display: none; }
-.links a { color: var(--onnavy); text-decoration: none; padding-block: .3rem; }
-.links a:hover, .links a[aria-current] { color: var(--white); }
-.lang { display: flex; flex: none; border: 1px solid rgba(255, 255, 255, .35); border-radius: 6px; overflow: hidden; }
-.lang a, .lang button { font: 600 .72rem var(--f-body); letter-spacing: .04em; color: var(--onnavy); background: transparent; border: 0; padding: .3rem .6rem; text-decoration: none; cursor: pointer; }
-.lang a[aria-current], .lang button[aria-pressed="true"] { background: var(--white); color: var(--navy); }
-.lang :focus-visible, .links :focus-visible, .logo:focus-visible { outline-color: var(--glow); }
+.links a { color: var(--muted); text-decoration: none; padding-block: .3rem; }
+.links a:hover, .links a[aria-current] { color: var(--purple); }
+.lang { display: flex; flex: none; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang a, .lang button { font: 600 .72rem var(--f-body); letter-spacing: .04em; color: var(--muted); background: transparent; border: 0; padding: .3rem .6rem; text-decoration: none; cursor: pointer; }
+.lang a[aria-current], .lang button[aria-pressed="true"] { background: var(--purple); color: var(--white); }
 .nav :target, section[id], div[id] { scroll-margin-top: 4.5rem; }
 
 /* hero */
@@ -68,6 +71,7 @@ p { margin: 0; }
 .hex-art { position: absolute; right: -20px; top: -10px; width: 340px; max-width: 55%; color: var(--blue); opacity: .26; pointer-events: none; }
 .hero-in { position: relative; display: grid; gap: .9rem; }
 .hero-in > * { max-width: 44rem; }
+.hero-logo { width: min(420px, 82%); height: auto; display: block; margin-bottom: .4rem; }
 .hero h1 { font-size: clamp(1.75rem, 4.2vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -.01em; }
 .hero h1 span { display: block; color: var(--blue); }
 .when { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-weight: 500; }
@@ -265,6 +269,7 @@ pre { margin: 0; background: var(--ice); border: 1px solid var(--line); border-r
   .nav-in { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .5rem; }
   .links { order: 3; width: 100%; flex: none; }
   .lang { margin-left: auto; }
+  .logo .mark { height: 30px; }
   .tracks, .ajk, .winners { grid-template-columns: minmax(0, 1fr); }
   .wcat li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .sched li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }

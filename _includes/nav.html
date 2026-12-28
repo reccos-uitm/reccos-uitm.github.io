@@ -10,7 +10,7 @@
 {%- endif -%}
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="logo" href="{{ L }}/{{ site.current_edition }}/"{% if include.kind == "paper" %} data-ms-href="/ms/{{ site.current_edition }}/"{% endif %}>{% include logo.svg %}<span>ReCCoS{% if include.kind == "edition" %} {{ ed.version }}{% endif %}</span></a>
+    <a class="logo" href="{{ L }}/{{ site.current_edition }}/"{% if include.kind == "paper" %} data-ms-href="/ms/{{ site.current_edition }}/"{% endif %}><img class="mark" src="/assets/img/reccos-logo.webp" alt="ReCCoS" width="148" height="40">{% if include.kind == "edition" %}<span class="ver">{{ ed.version }}</span>{% endif %}</a>
     <nav class="links" aria-label="ReCCoS">
     {%- if include.kind == "edition" %}
       <a href="#info">{{ t.info[lang] }}</a>
