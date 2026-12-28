@@ -2,7 +2,7 @@
 # Source: Kertas Kerja ReCCoS 2.0 (draft). Update when the paper is approved.
 
 stats:
-  - { n: "144", label: { en: "FSKM students", ms: "pelajar FSKM" } }
+  - { n: "146", label: { en: "FSKM students", ms: "pelajar FSKM" } }
   - { n: "6", label: { en: "student groups", ms: "kumpulan pelajar" } }
   - { n: "3", label: { en: "programmes", ms: "program" } }
   - { n: "20", label: { en: "committee members", ms: "ahli jawatankuasa" } }
@@ -13,18 +13,18 @@ actions:
   - { path: /1/#gallery, localized: true, style: ghost, label: { en: "ReCCoS 1.0 gallery", ms: "Galeri ReCCoS 1.0" } }
 
 tracks:
-  # CDCS240 (2 groups, RCDCS2405A and RCDCS2405B, 53 students) has two tracks.
-  # Add students: N to each track when the split is known.
   - code: CDCS240
     name: { en: "Creative IT", ms: "IT Kreatif" }
     programme: { en: "Information Technology", ms: "Teknologi Maklumat" }
+    students: 32
   - code: CDCS240
     name: { en: "Big Data", ms: "Data Raya" }
     programme: { en: "Information Technology", ms: "Teknologi Maklumat" }
+    students: 21
   - code: CDCS251
     name: { en: "Netcentric Computing", ms: "Pengkomputeran Netcentric" }
     groups: [RCDCS2515A, RCDCS2515B]
-    students: 60
+    students: 62
   - code: CDCS255
     name: { en: "Computer Networks", ms: "Rangkaian Komputer" }
     groups: [RCDCS2555A, RCDCS2555B]
